@@ -1,0 +1,4344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LOA: the horrors persist">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0d0306">
+<title>LOA: the horrors persist but so do I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --obsidian: #070204;
+    --crypt-deep: #0d0306;
+    --crypt-dark: #1c080e;
+    --crypt-mid: #3b1320;
+    --crypt-light: #5e1d31;
+    --blood-dark: #4a0412;
+    --blood-mid: #b3122c;
+    --blood-bright: #ff2a4b;
+    --bone-light: #f2eadf;
+    --bone: #d6c8b6;
+    --bone-shade: #b8a894;
+    --bone-border: #8c7a66;
+    --slime-dark: #1e330d;
+    --slime-mid: #55a630;
+    --slime-bright: #9ef01a;
+    --gloom-dark: #240046;
+    --gloom-mid: #5a189a;
+    --ink: #12060a;
+    --app-height: 100vh;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--obsidian);
+    font-family: 'VT323', monospace;
+    color: var(--ink);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: none;
+  }
+
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+  }
+
+  #game-shell {
+    width: 100%;
+    max-width: 960px;
+    min-height: var(--app-height, 100%);
+    height: auto;
+    background: var(--obsidian);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    position: relative;
+    overflow-x: hidden;
+    overflow-y: visible;
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+
+  @media (min-width: 980px) {
+    body {
+      align-items: center;
+    }
+    #game-shell {
+      height: calc(var(--app-height, 100vh) - 16px);
+      margin: 8px 0;
+      border: 4px solid var(--crypt-mid);
+      border-radius: 8px;
+    }
+  }
+
+  /* Mobile Readability Boost (Mobile-Only Browser App) */
+  @media (max-width: 680px) {
+    .wood-header {
+      padding: calc(8px + env(safe-area-inset-top, 0px)) 8px 8px 8px;
+      gap: 6px;
+    }
+    .horror-title {
+      font-size: 1.55rem !important;
+    }
+    #hud-town-subtitle {
+      font-size: 1.15rem !important;
+    }
+    .hud-stats {
+      font-size: 1.25rem;
+      gap: 5px;
+    }
+    #hud-next-upgrade-top {
+      font-size: 0.56rem !important;
+    }
+    .wood-btn,
+    .wood-btn.dark,
+    #btn-hertz,
+    #btn-rampage,
+    #btn-backup,
+    #btn-replay-intro,
+    .manifest-tool-btn {
+      font-size: 0.58rem !important;
+      padding: 7px 8px !important;
+    }
+    .manifest-tools-bar {
+      gap: 5px;
+    }
+    .canvas-frame {
+      flex: 1 1 auto;
+      min-height: 200px;
+      max-height: none;
+    }
+    .in-scene-dialogue {
+      padding: 8px 10px;
+      gap: 8px;
+    }
+    .dialogue-box {
+      padding: 10px 12px;
+      min-height: 98px;
+    }
+    .speaker-tag {
+      font-size: 1.05rem !important;
+      padding: 2px 8px !important;
+    }
+    .dialogue-text {
+      font-size: 1.48rem !important;
+      line-height: 1.22;
+    }
+    .single-line-affirm-input {
+      font-size: 1.38rem !important;
+      padding: 6px 8px;
+      min-height: 52px;
+    }
+    .rpg-attack-box {
+      padding: 9px 10px;
+      gap: 8px;
+    }
+    .rpg-attack-label {
+      font-size: 1.1rem !important;
+    }
+    .rpg-attack-text {
+      font-size: 1.42rem !important;
+    }
+    .inline-tap-btn {
+      font-size: 1.38rem !important;
+      padding: 12px 10px;
+      min-width: 96px;
+    }
+    .quest-icon-grid {
+      gap: 5px;
+    }
+    .quest-icon-box {
+      padding: 7px 3px;
+      gap: 4px;
+    }
+    .quest-icon-frame {
+      width: 44px;
+      height: 44px;
+    }
+    .quest-icon-frame canvas.px-icon {
+      width: 34px;
+      height: 34px;
+    }
+    .quest-box-label {
+      font-size: 0.96rem !important;
+      line-height: 1.06;
+    }
+    #cutscene-step {
+      font-size: 1.15rem !important;
+    }
+    #btn-cutscene-next {
+      font-size: 0.68rem !important;
+      padding: 9px 16px !important;
+    }
+  }
+
+  .horror-title {
+    font-family: 'Creepster', cursive;
+    letter-spacing: 1.5px;
+    line-height: 1.1;
+  }
+
+  .pixel-title {
+    font-family: 'Press Start 2P', monospace;
+    line-height: 1.4;
+  }
+
+  /* 16-Bit Gothic Crypt Header */
+  .wood-header {
+    background: linear-gradient(180deg, var(--crypt-mid) 0%, var(--crypt-dark) 55%, var(--crypt-deep) 100%);
+    border-bottom: 5px solid #040102;
+    padding: calc(9px + env(safe-area-inset-top, 0px)) 12px 9px 12px;
+    color: var(--bone-light);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    box-shadow: inset 0 2px 0 var(--crypt-light), inset 0 -3px 0 rgba(0,0,0,0.65);
+  }
+
+  .hud-stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.15rem;
+  }
+
+  .hud-badge {
+    background: linear-gradient(180deg, #1a070d 0%, #0d0306 100%);
+    border: 2px solid #040102;
+    outline: 1px solid var(--blood-mid);
+    padding: 4px 9px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--bone-light);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.8);
+  }
+
+  .hud-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .wood-btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.62rem;
+    background: linear-gradient(180deg, var(--blood-bright) 0%, var(--blood-mid) 65%, var(--blood-dark) 100%);
+    color: #fff5f7;
+    text-shadow: 1px 1px 0 #2b0208;
+    border: 3px solid #050102;
+    border-radius: 5px;
+    padding: 8px 11px;
+    cursor: pointer;
+    box-shadow:
+      inset 0 2px 0 rgba(255, 180, 190, 0.45),
+      inset 0 -2px 0 rgba(40, 0, 8, 0.6),
+      0 3px 0 #050102;
+    transition: transform 0.05s, filter 0.1s;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .wood-btn:hover:not(:disabled) {
+    filter: brightness(1.12);
+  }
+
+  .wood-btn:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.25), 0 1px 0 #050102;
+  }
+
+  .wood-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .wood-btn.green {
+    background: linear-gradient(180deg, var(--slime-bright) 0%, var(--slime-mid) 65%, var(--slime-dark) 100%);
+    color: #0b1405;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.4);
+  }
+
+  .wood-btn.rose {
+    background: linear-gradient(180deg, #ff4d6d 0%, #9e0b28 65%, #4a0412 100%);
+    color: #fff0f3;
+  }
+
+  .wood-btn.blue {
+    background: linear-gradient(180deg, #7b61ff 0%, var(--gloom-mid) 65%, var(--gloom-dark) 100%);
+    color: #f3e8ff;
+  }
+
+  .wood-btn.purple {
+    background: linear-gradient(180deg, #9d4edd 0%, #5a189a 65%, #240046 100%);
+    color: #f8f0fc;
+  }
+
+  .wood-btn.dark {
+    background: linear-gradient(180deg, #3d2c33 0%, #24171c 65%, #120a0d 100%);
+    color: var(--bone);
+    text-shadow: 1px 1px 0 #050102;
+    font-size: 0.58rem;
+    padding: 6px 8px;
+  }
+
+  .wood-btn.rampage-active {
+    background: linear-gradient(180deg, #ff4d6d 0%, #c9184a 60%, #590d22 100%);
+    color: #fff;
+    animation: rampagePulse 0.4s infinite alternate;
+  }
+
+  @keyframes rampagePulse {
+    from { box-shadow: inset 0 2px 0 rgba(255,255,255,0.5), 0 0 10px #ff2a4b, 0 3px 0 #050102; }
+    to { box-shadow: inset 0 2px 0 rgba(255,255,255,0.8), 0 0 20px #9ef01a, 0 3px 0 #050102; }
+  }
+
+  .screen {
+    display: none;
+    flex: 1 1 auto;
+    min-height: 0;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 8px 10px max(12px, env(safe-area-inset-bottom, 12px)) 10px;
+    gap: 8px;
+    background: var(--obsidian);
+    overflow: hidden;
+  }
+
+  .screen.active {
+    display: flex;
+  }
+
+  .canvas-frame {
+    position: relative;
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+    background: #060304;
+    border: 4px solid var(--crypt-mid);
+    outline: 2px solid #040102;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: inset 0 0 0 2px #040102, 0 4px 12px rgba(0, 0, 0, 0.8);
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  canvas.px-icon {
+    width: auto;
+    height: auto;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  /* Bone-Parchment Gothic Dialogue Box */
+  .in-scene-dialogue {
+    background: linear-gradient(180deg, rgba(242, 234, 223, 0.96) 0%, rgba(204, 188, 168, 0.96) 100%);
+    border: 3px solid var(--blood-mid);
+    outline: 2px solid #050102;
+    border-radius: 6px;
+    padding: 7px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: inset 0 0 0 2px var(--bone-shade), 0 4px 12px rgba(0, 0, 0, 0.85);
+  }
+
+  .in-scene-dialogue-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .single-line-affirm-input {
+    width: 100%;
+    min-width: 0;
+    font-family: 'VT323', monospace;
+    font-size: 1.15rem;
+    line-height: 1.18;
+    color: #1c080e;
+    background: #faf5ed;
+    border: 2px solid var(--crypt-mid);
+    border-radius: 4px;
+    padding: 4px 8px;
+    outline: none;
+    user-select: text;
+    resize: none;
+    overflow-y: auto;
+  }
+
+  .single-line-affirm-input:focus {
+    border-color: var(--blood-bright);
+    background: #ffffff;
+  }
+
+  /* Gothic RPG Attack Box */
+  .rpg-attack-box {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 10px;
+    background: linear-gradient(180deg, #1c080e 0%, #0d0306 100%);
+    border: 4px solid var(--blood-mid);
+    outline: 2px solid #040102;
+    border-radius: 6px;
+    padding: 9px 11px;
+    color: var(--bone-light);
+    box-shadow: inset 0 0 0 2px #2e0d17;
+  }
+
+  .rpg-attack-affirm-display {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+  }
+
+  .rpg-attack-label {
+    font-family: 'Creepster', cursive;
+    font-size: 1.05rem;
+    letter-spacing: 1.5px;
+    color: var(--blood-bright);
+  }
+
+  .rpg-attack-text {
+    font-size: 1.28rem;
+    line-height: 1.2;
+    color: var(--bone-light);
+    word-wrap: break-word;
+  }
+
+  .inline-tap-btn {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    font-family: 'Creepster', cursive;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    line-height: 1.05;
+    background: linear-gradient(180deg, #ff2a4b 0%, #a30b24 65%, #590412 100%);
+    color: #fff5f7;
+    text-shadow: 1px 1px 0 #1f0106;
+    border: 3px solid #040102;
+    border-radius: 6px;
+    box-shadow: inset 0 2px 0 rgba(255,180,190,0.5), 0 3px 0 #040102;
+    cursor: pointer;
+    transition: transform 0.04s;
+    min-width: 98px;
+  }
+
+  .inline-tap-btn:active {
+    transform: translateY(2px);
+  }
+
+  .inline-tap-btn.banish-mode {
+    background: linear-gradient(180deg, #9ef01a 0%, #4f772d 70%, #1e330d 100%);
+    color: #081202;
+    text-shadow: none;
+    animation: pulseDanger 0.4s infinite alternate;
+  }
+
+  @keyframes pulseDanger {
+    from { transform: scale(1); }
+    to { transform: scale(1.04); }
+  }
+
+  .progress-wrap {
+    width: 100%;
+    height: 21px;
+    background: #14060a;
+    border: 3px solid #040102;
+    border-radius: 5px;
+    padding: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(180deg, #9ef01a 0%, #55a630 50%, #2b5916 100%);
+    border-radius: 2px;
+    transition: width 0.14s ease-out;
+  }
+
+  .progress-fill.gold {
+    background: linear-gradient(180deg, #ff4d6d 0%, #c9184a 50%, #6b0823 100%);
+  }
+
+  .progress-fill.danger {
+    background: linear-gradient(180deg, #ff758f 0%, #ff0a37 50%, #750217 100%);
+  }
+
+  .progress-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.58rem;
+    color: #fff;
+    text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+    pointer-events: none;
+  }
+
+  .dialogue-box {
+    flex-shrink: 0;
+    background: linear-gradient(180deg, var(--bone-light) 0%, var(--bone) 100%);
+    border: 4px solid var(--crypt-mid);
+    outline: 3px solid #040102;
+    border-radius: 6px;
+    padding: 12px 14px;
+    min-height: 108px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: inset 0 0 0 3px var(--bone-shade);
+    position: relative;
+    z-index: 5;
+  }
+
+  .speaker-tag {
+    display: inline-block;
+    background: linear-gradient(180deg, var(--blood-mid) 0%, var(--blood-dark) 100%);
+    color: #fff5f7;
+    font-family: 'Creepster', cursive;
+    letter-spacing: 1.2px;
+    font-size: 1.05rem;
+    padding: 2px 10px;
+    border-radius: 4px;
+    border: 2px solid #050102;
+    margin-bottom: 4px;
+  }
+
+  .dialogue-text {
+    font-size: 1.45rem;
+    line-height: 1.28;
+    color: var(--ink);
+  }
+
+  /* 5 Quests Lined Up in a Single Bottom Row */
+  .quest-icon-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+
+  .quest-icon-box {
+    background: linear-gradient(180deg, #261017 0%, #14070b 100%);
+    border: 3px solid var(--crypt-light);
+    outline: 2px solid #040102;
+    border-radius: 6px;
+    padding: 6px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255,150,170,0.2), 0 3px 0 #040102;
+    transition: transform 0.06s, filter 0.1s;
+    text-align: center;
+    min-width: 0;
+  }
+
+  .quest-icon-box:hover {
+    filter: brightness(1.15);
+    border-color: var(--blood-bright);
+  }
+
+  .quest-icon-box:active {
+    transform: translateY(2px);
+  }
+
+  .quest-icon-frame {
+    width: 44px;
+    height: 44px;
+    background: #0a0406;
+    border: 2px solid var(--blood-dark);
+    outline: 1px solid #000;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .quest-icon-frame canvas.px-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .quest-box-label {
+    font-family: 'Creepster', cursive;
+    letter-spacing: 0.8px;
+    font-size: 0.9rem;
+    color: var(--bone-light);
+    line-height: 1.05;
+    word-break: break-word;
+  }
+
+  @media (min-width: 640px) {
+    .quest-icon-frame {
+      width: 52px;
+      height: 52px;
+    }
+    .quest-icon-frame canvas.px-icon {
+      width: 42px;
+      height: 42px;
+    }
+    .quest-box-label {
+      font-size: 1.05rem;
+    }
+  }
+
+  .potion-dialogue-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  @media (min-width: 560px) {
+    .potion-dialogue-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .potion-slot-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 8px;
+    background: rgba(255, 255, 255, 0.45);
+    border: 2px solid var(--bone-border);
+    border-radius: 4px;
+    font-size: 1.25rem;
+  }
+
+  .potion-slot-pill.active-bottle {
+    background: #ffd6de;
+    border-color: var(--blood-mid);
+    font-weight: bold;
+  }
+
+  .potion-slot-pill.done-bottle {
+    background: #d8f3dc;
+    border-color: var(--slime-mid);
+    color: #143601;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 1, 2, 0.88);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    z-index: 60;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 470px;
+    background: linear-gradient(180deg, var(--bone-light) 0%, var(--bone) 100%);
+    border: 5px solid var(--blood-mid);
+    outline: 3px solid #040102;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: inset 0 0 0 3px var(--bone-shade), 0 12px 36px rgba(179,18,44,0.45);
+    text-align: center;
+  }
+
+  .save-toast {
+    position: fixed;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    right: 12px;
+    background: var(--crypt-dark);
+    color: var(--blood-bright);
+    border: 2px solid var(--blood-mid);
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.56rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+    z-index: 50;
+  }
+
+  .save-toast.show {
+    opacity: 1;
+  }
+
+  .manifest-tools-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: space-between;
+  }
+
+  .manifest-tool-btn {
+    flex: 1;
+    min-width: 90px;
+    position: relative;
+  }
+
+  .unread-dot {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 10px;
+    height: 10px;
+    background: var(--slime-bright);
+    border: 2px solid #050102;
+    border-radius: 50%;
+    animation: pulseDanger 0.6s infinite alternate;
+  }
+
+  .journal-entry-card {
+    background: #faf5ed;
+    border: 2px solid var(--bone-border);
+    border-radius: 5px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    text-align: left;
+    font-size: 1.2rem;
+    line-height: 1.25;
+  }
+
+  .sats-starfield {
+    background: radial-gradient(circle at center, #2b0914 0%, #070204 100%);
+    border: 3px solid var(--blood-mid);
+    border-radius: 6px;
+    padding: 14px;
+    color: #ffe3e8;
+    margin-bottom: 12px;
+  }
+
+  /* ============================================================================
+     FINAL CASCADE: ORIGINAL BALANCED MOBILE FORMAT (MATCHES IMG_4422.png)
+     ============================================================================ */
+  @media (max-width: 900px) {
+    .wood-header {
+      flex-shrink: 0;
+      padding: calc(7px + env(safe-area-inset-top, 0px)) 10px 7px 10px;
+      gap: 6px;
+    }
+    .horror-title {
+      font-size: 1.4rem !important;
+    }
+    #hud-town-subtitle {
+      font-size: 1.05rem !important;
+    }
+    .hud-stats {
+      font-size: 1.12rem;
+      gap: 6px;
+    }
+    .hud-badge {
+      padding: 4px 8px;
+    }
+    #hud-next-upgrade-top {
+      font-size: 0.52rem !important;
+    }
+    .wood-btn,
+    .wood-btn.dark,
+    #btn-hertz,
+    #btn-rampage,
+    #btn-backup,
+    #btn-replay-intro,
+    .manifest-tool-btn {
+      font-size: 0.56rem !important;
+      padding: 6px 8px !important;
+    }
+    .manifest-tools-bar {
+      flex-shrink: 0;
+      gap: 5px;
+    }
+    .canvas-frame {
+      flex: 1 1 auto;
+      min-height: 220px;
+      height: auto;
+    }
+    .in-scene-dialogue {
+      flex-shrink: 0;
+      padding: 7px 10px;
+      gap: 8px;
+    }
+    .dialogue-box {
+      flex-shrink: 0;
+      padding: 10px 12px;
+      min-height: auto;
+    }
+    .speaker-tag {
+      font-size: 0.98rem !important;
+      padding: 2px 9px !important;
+    }
+    .dialogue-text {
+      font-size: 1.38rem !important;
+      line-height: 1.24;
+    }
+    .single-line-affirm-input {
+      font-size: 1.25rem !important;
+      padding: 5px 8px;
+      min-height: 44px;
+    }
+    .rpg-attack-box {
+      flex-shrink: 0;
+      padding: 9px 11px;
+      gap: 10px;
+    }
+    .rpg-attack-label {
+      font-size: 1.05rem !important;
+    }
+    .rpg-attack-text {
+      font-size: 1.28rem !important;
+    }
+    .inline-tap-btn {
+      font-size: 1.2rem !important;
+      padding: 8px 12px;
+      min-width: 98px;
+    }
+    .quest-icon-grid {
+      flex-shrink: 0;
+      gap: 6px;
+    }
+    .quest-icon-box {
+      padding: 6px 4px;
+      gap: 4px;
+    }
+    .quest-icon-frame {
+      width: 44px;
+      height: 44px;
+    }
+    .quest-icon-frame canvas.px-icon {
+      width: 34px;
+      height: 34px;
+    }
+    .quest-box-label {
+      font-size: 0.92rem !important;
+      line-height: 1.05;
+    }
+    #cutscene-step {
+      font-size: 1.15rem !important;
+    }
+    #btn-cutscene-next {
+      font-size: 0.68rem !important;
+      padding: 9px 16px !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="game-shell">
+  <!-- Top 16-Bit Gothic HUD Header -->
+  <header class="wood-header">
+    <div>
+      <div class="horror-title" style="font-size: 1.45rem; color: #ff2a4b; text-shadow: 2px 2px 0 #050102;">LOA: THE HORRORS PERSIST BUT SO DO I</div>
+      <div id="hud-town-subtitle" style="font-size: 1.08rem; color: #d6c8b6;">Crypt Town #1 • Quiet Graveyard</div>
+    </div>
+
+    <div class="hud-stats">
+      <div class="hud-badge" title="Affirmations in Current Town">
+        <canvas class="px-icon" data-icon="skull" width="14" height="14"></canvas>
+        <span id="hud-affirmations">0 / 20,000</span>
+      </div>
+      <div class="hud-badge" title="Rituals Completed">
+        <canvas class="px-icon" data-icon="scroll" width="14" height="14"></canvas>
+        <span id="hud-quests">0 / 40</span>
+      </div>
+      <div class="hud-badge" id="hud-upgrade-pill" style="color: #ff758f;" title="Affirmations until next horror escalation">
+        <span id="hud-next-upgrade-top" style="font-family: 'Press Start 2P', monospace; font-size: 0.54rem;">NEXT HAUNT IN 500 AFFIRMATIONS</span>
+      </div>
+    </div>
+
+    <div class="hud-controls">
+      <button id="btn-sound" class="wood-btn dark" title="Toggle 16-Bit SFX">
+        <canvas class="px-icon" data-icon="sound" width="12" height="12"></canvas>
+        <span id="sfx-label">SFX: ON</span>
+      </button>
+      <button id="btn-hertz" class="wood-btn blue" style="font-size:0.58rem; padding:6px 8px;" title="Dark Solfeggio Frequency">
+        <canvas class="px-icon" data-icon="wave" width="12" height="12"></canvas>
+        <span id="hz-label">HZ: OFF</span>
+      </button>
+      <button id="btn-rampage" class="wood-btn" style="font-size:0.58rem; padding:6px 8px;" title="Subliminal Background Voice Mode (Loops your affirmation softly)">
+        <canvas class="px-icon" data-icon="bolt" width="12" height="12"></canvas>
+        <span id="rampage-label">RAMPAGE: OFF</span>
+      </button>
+      <button id="btn-backup" class="wood-btn green" style="font-size:0.58rem; padding:6px 8px;" title="Backup or Restore Save Progress">
+        <span>SAVE</span>
+      </button>
+      <button id="btn-replay-intro" class="wood-btn purple" style="font-size:0.58rem; padding:6px 8px;" title="Replay Opening Cutscene">INTRO</button>
+      <button id="btn-reset-save" class="wood-btn dark" title="Reset All Save Data">RESET</button>
+    </div>
+  </header>
+
+  <!-- SCREEN 1: CUTSCENE -->
+  <section id="screen-cutscene" class="screen">
+    <div class="canvas-frame">
+      <canvas id="canvas-cutscene" width="420" height="220"></canvas>
+    </div>
+    <div class="dialogue-box">
+      <div>
+        <div id="cutscene-speaker" class="speaker-tag">Headless Horseman Clara</div>
+        <div id="cutscene-text" class="dialogue-text">Welcome to the shadows, skeleton...</div>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 4px;">
+        <span id="cutscene-step" style="font-size: 1.15rem; color: #5c1c30; font-weight: bold;">1 / 3</span>
+        <button id="btn-cutscene-next" class="wood-btn green" style="font-size: 0.72rem; padding: 10px 18px; flex-shrink: 0;">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: HAUNTED TOWN HUB & 5-IN-A-ROW QUEST SELECT -->
+  <section id="screen-town" class="screen">
+    <div class="manifest-tools-bar">
+      <button id="btn-open-mailbox" class="wood-btn blue manifest-tool-btn" style="font-size:0.56rem; padding:6px 8px;">
+        <canvas class="px-icon" data-icon="mail" width="12" height="12"></canvas>
+        <span>CRYPT MAIL</span>
+        <span id="mailbox-unread-dot" class="unread-dot" style="display:none;"></span>
+      </button>
+      <button id="btn-open-sats" class="wood-btn purple manifest-tool-btn" style="font-size:0.56rem; padding:6px 8px;">
+        <canvas class="px-icon" data-icon="moon" width="12" height="12"></canvas>
+        <span id="sats-btn-label">SATS TRANCE</span>
+      </button>
+      <button id="btn-open-journal" class="wood-btn rose manifest-tool-btn" style="font-size:0.56rem; padding:6px 8px;">
+        <canvas class="px-icon" data-icon="book" width="12" height="12"></canvas>
+        <span>GRIMOIRE</span>
+      </button>
+    </div>
+
+    <!-- Main Haunted Scene Panel -->
+    <div class="canvas-frame">
+      <canvas id="canvas-town" width="420" height="235"></canvas>
+    </div>
+
+    <!-- RPG Dialogue Box Under Main Scene & Above the 5 Quests -->
+    <div class="in-scene-dialogue">
+      <div class="in-scene-dialogue-body">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span class="speaker-tag" style="margin-bottom: 0; font-size: 0.9rem; padding: 1px 8px;">Dark Assumption (Applies to All Quests)</span>
+        </div>
+        <textarea id="town-inline-affirm" rows="2" class="single-line-affirm-input" maxlength="160"></textarea>
+      </div>
+      <button id="btn-town-inline-tap" class="inline-tap-btn" title="Tap or press Spacebar to affirm (+1)">AFFIRM<br>(+1)</button>
+    </div>
+
+    <!-- 5 Quests Lined Up in a Single Row at the Bottom -->
+    <div class="quest-icon-grid">
+      <div class="quest-icon-box" onclick="openQuest(1)">
+        <div class="quest-icon-frame">
+          <canvas class="px-icon" data-icon="quest_potion" width="48" height="48"></canvas>
+        </div>
+        <div class="quest-box-label">Potions for SP</div>
+      </div>
+
+      <div class="quest-icon-box" onclick="openQuest(2)">
+        <div class="quest-icon-frame">
+          <canvas class="px-icon" data-icon="quest_fishing" width="48" height="48"></canvas>
+        </div>
+        <div class="quest-box-label">Money Catch</div>
+      </div>
+
+      <div class="quest-icon-box" onclick="openQuest(3)">
+        <div class="quest-icon-frame">
+          <canvas class="px-icon" data-icon="quest_rose" width="48" height="48"></canvas>
+        </div>
+        <div class="quest-box-label">Grow Self</div>
+      </div>
+
+      <div class="quest-icon-box" onclick="openQuest(4)">
+        <div class="quest-icon-frame">
+          <canvas class="px-icon" data-icon="quest_barn" width="48" height="48"></canvas>
+        </div>
+        <div class="quest-box-label">LOA Farm</div>
+      </div>
+
+      <div class="quest-icon-box" onclick="openQuest(5)">
+        <div class="quest-icon-frame">
+          <canvas class="px-icon" data-icon="quest_cave" width="48" height="48"></canvas>
+        </div>
+        <div class="quest-box-label">Endless Dungeon</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: ACTIVE QUEST GAMEPLAY -->
+  <section id="screen-quest" class="screen">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+      <div class="horror-title" id="quest-header-title" style="font-size: 1.45rem; color: #ff2a4b;">Quest</div>
+      <button id="btn-return-town" class="wood-btn dark">Return to Town</button>
+    </div>
+
+    <!-- Main Quest Scene Panel -->
+    <div class="canvas-frame">
+      <canvas id="canvas-quest" width="420" height="225"></canvas>
+    </div>
+
+    <!-- Quest 1 Special Dialogue Box with the 5 Named Potions (Red, White, Black, Grey, Pink) -->
+    <div id="potion-dialogue-box" class="dialogue-box" style="display: none; min-height: auto; padding: 9px 11px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+        <span class="speaker-tag" style="margin-bottom: 0;">Cursed Elixir List</span>
+        <span id="potion-progress-text" class="pixel-title" style="font-size: 0.55rem; color: #3b1320;">0 / 500</span>
+      </div>
+      <div id="potion-names-container" class="potion-dialogue-grid"></div>
+    </div>
+
+    <!-- RPG Dialogue Box with Quest Progress Above the Attack Box -->
+    <div id="quest-status-box" class="dialogue-box" style="min-height: auto; padding: 9px 12px; gap: 6px;">
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+          <div id="quest-dialogue-speaker" class="speaker-tag" style="font-size: 0.95rem;">Ritual Log</div>
+          <div id="quest-extra-info" style="font-size: 1.15rem; color: #5c1c30; font-weight: bold;"></div>
+        </div>
+        <div id="quest-substatus" class="dialogue-text" style="font-size: 1.38rem; line-height: 1.25; font-weight: bold;">Tap AFFIRM or press Spacebar!</div>
+      </div>
+      <div id="quest-progress-wrap" class="progress-wrap">
+        <div id="quest-progress-fill" class="progress-fill gold" style="width: 0%;"></div>
+        <div id="quest-progress-label" class="progress-label">0 / 500</div>
+      </div>
+    </div>
+
+    <!-- Dungeon Giant Cryptid 30-Second Alert Box -->
+    <div id="monster-alert-box" class="dialogue-box" style="display: none; min-height: auto; background: #2b0914; border-color: #ff2a4b; color: #ffe3e8; padding: 8px 10px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+        <span class="horror-title" id="monster-name-label" style="font-size: 1.2rem; color: #ff4d6d;">GIANT CRYPTID APPEARED!</span>
+        <span class="pixel-title" id="monster-timer-label" style="font-size: 0.68rem; color: #9ef01a;">30.0s</span>
+      </div>
+      <div class="progress-wrap" style="margin-bottom: 2px;">
+        <div id="monster-hp-fill" class="progress-fill danger" style="width: 100%;"></div>
+        <div id="monster-hp-label" class="progress-label">BANISH PROGRESS: 0 / 25</div>
+      </div>
+    </div>
+
+    <!-- RPG Attack Box at Bottom -->
+    <div class="rpg-attack-box">
+      <div class="rpg-attack-affirm-display">
+        <span class="rpg-attack-label">ACTIVE ASSUMPTION</span>
+        <div id="quest-active-affirm-text" class="rpg-attack-text">Everything always works out wonderfully for me!</div>
+      </div>
+      <button id="btn-affirm-tap" class="inline-tap-btn" title="Tap or press Spacebar to affirm (+1)">AFFIRM<br>(+1)</button>
+    </div>
+  </section>
+</div>
+
+<!-- MODAL -->
+<div id="modal-backdrop" class="modal-backdrop">
+  <div class="modal-card">
+    <h3 id="modal-title" class="horror-title" style="font-size: 1.65rem; margin: 0 0 8px 0; color: #5e0614;">Omen</h3>
+    <p id="modal-desc" style="font-size: 1.32rem; margin: 0 0 14px 0; line-height: 1.3;"></p>
+    <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+      <button id="modal-cancel-btn" class="wood-btn dark">Cancel</button>
+      <button id="modal-confirm-btn" class="wood-btn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- CRYPT MAILBOX MODAL -->
+<div id="modal-mailbox" class="modal-backdrop">
+  <div class="modal-card" style="max-width: 500px; max-height: 85vh; display: flex; flex-direction: column;">
+    <h3 class="horror-title" style="font-size: 1.65rem; margin: 0 0 6px 0; color: #5e0614;">Crypt Mail</h3>
+    <div style="font-size: 1.15rem; color: #3b1320; margin-bottom: 8px;">Letters from monsters & undead living in their wish fulfilled!</div>
+    <div id="mailbox-list" style="overflow-y: auto; flex: 1; padding-right: 4px; max-height: 320px;"></div>
+    <div style="margin-top: 10px;">
+      <button id="btn-close-mailbox" class="wood-btn">Close Crypt Mail</button>
+    </div>
+  </div>
+</div>
+
+<!-- SATS TRANCE MODAL -->
+<div id="modal-sats" class="modal-backdrop">
+  <div class="modal-card" style="max-width: 460px;">
+    <h3 class="horror-title" style="font-size: 1.65rem; margin: 0 0 8px 0; color: #5e0614;">SATS Midnight Trance</h3>
+    <div class="sats-starfield">
+      <div class="horror-title" style="font-size: 1.25rem; color: #ff4d6d; margin-bottom: 6px;">STATE AKIN TO SLEEP</div>
+      <div id="sats-prompt-text" style="font-size: 1.32rem; line-height: 1.3; margin-bottom: 10px;">
+        Gaze into the blood moon. Feel the naturalness of your desire already being yours...
+      </div>
+      <div id="sats-timer-display" class="pixel-title" style="font-size: 1.1rem; color: #9ef01a;">30s</div>
+    </div>
+    <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+      <button id="btn-close-sats" class="wood-btn dark">Leave Trance</button>
+      <button id="btn-start-sats" class="wood-btn purple">Begin 30s SATS (Rare Luck)</button>
+    </div>
+  </div>
+</div>
+
+<!-- BLOOD GRIMOIRE SCRIPT BOOK MODAL -->
+<div id="modal-journal" class="modal-backdrop">
+  <div class="modal-card" style="max-width: 500px; max-height: 86vh; display: flex; flex-direction: column;">
+    <h3 class="horror-title" style="font-size: 1.65rem; margin: 0 0 6px 0; color: #5e0614;">Wish-Fulfilled Grimoire</h3>
+    <div style="font-size: 1.15rem; color: #3b1320; margin-bottom: 8px;">Inscribe a future memory as if it already happened (Adds a Blood Star, Storm Cloud, or Dead Rose!):</div>
+    <textarea id="journal-input" rows="3" class="single-line-affirm-input" style="margin-bottom: 8px; font-size: 1.22rem;" placeholder="I am so happy and grateful now that..."></textarea>
+    <div style="display: flex; gap: 8px; justify-content: center; margin-bottom: 10px;">
+      <button id="btn-seal-script" class="wood-btn rose">Seal in Blood</button>
+      <button id="btn-close-journal" class="wood-btn dark">Close</button>
+    </div>
+    <div id="journal-entries-list" style="overflow-y: auto; flex: 1; max-height: 210px; padding-right: 4px;"></div>
+  </div>
+</div>
+
+<!-- SAVE BACKUP & RESTORE MODAL -->
+<div id="modal-backup" class="modal-backdrop">
+  <div class="modal-card" style="max-width: 520px; max-height: 90vh; overflow-y: auto;">
+    <h3 class="horror-title" style="font-size: 1.65rem; margin: 0 0 6px 0; color: #5e0614;">Crypt Save Backup</h3>
+    <div style="font-size: 1.15rem; color: #3b1320; margin-bottom: 8px;">
+      Copy your save code or download a <code>.json</code> file to move your progress between itch.io, mobile, and desktop browsers.
+    </div>
+    <div id="backup-status-msg" style="font-size: 1.1rem; font-weight: bold; min-height: 20px; margin-bottom: 8px; color: #2b8a3e;"></div>
+
+    <div style="text-align: left; margin-bottom: 12px;">
+      <label style="font-weight: bold; font-size: 1.15rem; display: block; margin-bottom: 4px;">1. Export Save Code or File</label>
+      <textarea id="backup-export-code" readonly rows="3" class="single-line-affirm-input" style="font-size: 1rem; margin-bottom: 6px; background: #f2eadf;"></textarea>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button id="btn-copy-backup" class="wood-btn blue">Copy Code</button>
+        <button id="btn-download-backup" class="wood-btn green">Download .json</button>
+      </div>
+    </div>
+
+    <div style="text-align: left; margin-bottom: 12px;">
+      <label style="font-weight: bold; font-size: 1.15rem; display: block; margin-bottom: 4px;">2. Restore From Code or .json</label>
+      <textarea id="backup-import-code" rows="3" class="single-line-affirm-input" style="font-size: 1rem; margin-bottom: 6px;" placeholder="Paste LOAHORROR_V1:... backup code here..."></textarea>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+        <button id="btn-restore-code" class="wood-btn">Load Pasted Code</button>
+        <label class="wood-btn dark" style="cursor: pointer;">
+          Upload .json
+          <input id="input-upload-backup" type="file" accept=".json,application/json" style="display: none;">
+        </label>
+      </div>
+    </div>
+
+    <button id="btn-close-backup" class="wood-btn dark">Close</button>
+  </div>
+</div>
+
+<div id="save-toast" class="save-toast">CRYPT SAVED</div>
+
+<script>
+/**
+ * ============================================================================
+ * LOA VALLEY: SHADOWS — 16-BIT HORROR EDITION
+ * ============================================================================
+ */
+
+// --- 0A. DYNAMIC IFRAME & MOBILE VIEWPORT HEIGHT SYNC ---
+function syncAppViewportHeight() {
+  const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+  if (vh && vh > 0) {
+    document.documentElement.style.setProperty('--app-height', `${Math.round(vh)}px`);
+  }
+  resizeActiveSceneCanvases();
+}
+
+function resizeCanvasToFrame(canvas, baseLogicalWidth = 420) {
+  if (!canvas) return;
+  const frame = canvas.parentElement;
+  if (!frame) return;
+  const rect = frame.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) return;
+  const aspect = rect.height / rect.width;
+  const targetW = baseLogicalWidth;
+  const targetH = Math.max(210, Math.min(640, Math.round(targetW * aspect)));
+  if (canvas.width !== targetW || canvas.height !== targetH) {
+    canvas.width = targetW;
+    canvas.height = targetH;
+  }
+}
+
+function resizeActiveSceneCanvases() {
+  resizeCanvasToFrame(document.getElementById('canvas-cutscene'), 420);
+  resizeCanvasToFrame(document.getElementById('canvas-town'), 420);
+  resizeCanvasToFrame(document.getElementById('canvas-quest'), 420);
+}
+
+syncAppViewportHeight();
+window.addEventListener('resize', syncAppViewportHeight);
+window.addEventListener('orientationchange', () => setTimeout(syncAppViewportHeight, 120));
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', syncAppViewportHeight);
+}
+
+// --- 0B. SAFE STORAGE WRAPPER ---
+const SafeStorage = (() => {
+  const memoryFallback = {};
+  return {
+    getItem(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return Object.prototype.hasOwnProperty.call(memoryFallback, key) ? memoryFallback[key] : null;
+      }
+    },
+    setItem(key, val) {
+      memoryFallback[key] = val;
+      try {
+        window.localStorage.setItem(key, val);
+      } catch (e) {}
+    },
+    removeItem(key) {
+      delete memoryFallback[key];
+      try {
+        window.localStorage.removeItem(key);
+      } catch (e) {}
+    }
+  };
+})();
+
+// --- 1. 16-BIT EERIE WEB AUDIO SYNTHESIZER ---
+const SoundFX = (() => {
+  let ctx = null;
+  let muted = false;
+  let hzOsc1 = null;
+  let hzOsc2 = null;
+  let hzGain = null;
+  let currentHz = 0;
+
+  function ensureCtx() {
+    if (!ctx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (AudioContext) ctx = new AudioContext();
+    }
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+  }
+
+  function playTone(freq, type = 'sawtooth', duration = 0.1, vol = 0.075, slideTo = null, delay = 0) {
+    if (muted) return;
+    try {
+      ensureCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration);
+    } catch (e) {}
+  }
+
+  function setHertz(freq) {
+    currentHz = freq;
+    try {
+      if (hzOsc1) { hzOsc1.stop(); hzOsc1.disconnect(); hzOsc1 = null; }
+      if (hzOsc2) { hzOsc2.stop(); hzOsc2.disconnect(); hzOsc2 = null; }
+      if (hzGain) { hzGain.disconnect(); hzGain = null; }
+      if (!freq || freq <= 0) return;
+      ensureCtx();
+      if (!ctx) return;
+
+      hzGain = ctx.createGain();
+      hzGain.gain.setValueAtTime(0.001, ctx.currentTime);
+      hzGain.gain.linearRampToValueAtTime(0.045, ctx.currentTime + 0.4);
+      hzGain.connect(ctx.destination);
+
+      hzOsc1 = ctx.createOscillator();
+      hzOsc1.type = 'sine';
+      hzOsc1.frequency.setValueAtTime(freq, ctx.currentTime);
+      hzOsc1.connect(hzGain);
+      hzOsc1.start();
+
+      // Eerie minor-second / tritone sub-drone
+      hzOsc2 = ctx.createOscillator();
+      hzOsc2.type = 'sawtooth';
+      hzOsc2.frequency.setValueAtTime(freq * 0.5, ctx.currentTime);
+      const subGain = ctx.createGain();
+      subGain.gain.setValueAtTime(0.18, ctx.currentTime);
+      hzOsc2.connect(subGain);
+      subGain.connect(hzGain);
+      hzOsc2.start();
+    } catch (e) {}
+  }
+
+  return {
+    setMuted(m) { muted = m; },
+    isMuted() { return muted; },
+    setHertz,
+    getHertz() { return currentHz; },
+    tap(pitchBoost = 0) {
+      const base = 260 + (pitchBoost % 10) * 18;
+      playTone(base, 'triangle', 0.08, 0.08, base * 0.85);
+    },
+    bottleDone() {
+      [220, 261.63, 311.13, 440].forEach((n, i) => playTone(n, 'sawtooth', 0.16, 0.075, null, i * 0.09));
+    },
+    splash() {
+      playTone(180, 'sawtooth', 0.16, 0.09, 95, 0);
+      playTone(311.13, 'triangle', 0.16, 0.08, 466.16, 0.08);
+    },
+    water() {
+      playTone(240, 'sine', 0.08, 0.08, 170, 0);
+      playTone(210, 'sine', 0.08, 0.07, 150, 0.04);
+    },
+    pet() {
+      playTone(310, 'triangle', 0.12, 0.08, 250, 0);
+      playTone(370, 'triangle', 0.14, 0.08, 330, 0.09);
+    },
+    step() {
+      playTone(110, 'triangle', 0.06, 0.08, 75, 0);
+    },
+    chest() {
+      // Creepy mimic chomp sound
+      playTone(140, 'sawtooth', 0.12, 0.1, 80, 0);
+      playTone(210, 'square', 0.14, 0.09, 110, 0.12);
+    },
+    monsterAlert() {
+      playTone(130, 'sawtooth', 0.18, 0.11, 75, 0);
+      playTone(123, 'sawtooth', 0.24, 0.11, 65, 0.16);
+    },
+    banishHit() {
+      playTone(280, 'square', 0.06, 0.08, 490, 0);
+    },
+    duck() {
+      playTone(245, 'sawtooth', 0.11, 0.11, 145, 0);
+      playTone(230, 'sawtooth', 0.15, 0.11, 125, 0.12);
+    },
+    orbChime() {
+      [329.63, 493.88, 659.25, 987.77].forEach((f, i) => playTone(f, 'sine', 0.2, 0.08, null, i * 0.06));
+    },
+    candle() {
+      playTone(440, 'sine', 0.22, 0.08, 523.25, 0);
+    },
+    teleport() {
+      for (let i = 0; i < 6; i++) {
+        playTone(480 - i * 50, 'sawtooth', 0.09, 0.07, 360 - i * 45, i * 0.05);
+      }
+    },
+    fanfare() {
+      const notes = [220, 261.63, 329.63, 440, 415.30, 440];
+      const times = [0, 0.12, 0.24, 0.36, 0.5, 0.64];
+      notes.forEach((n, idx) => playTone(n, 'sawtooth', 0.2, 0.08, null, times[idx]));
+    }
+  };
+})();
+
+// --- 2. PERSISTENT HORROR GAME STATE ---
+const STORAGE_KEY = 'loa_valley_horror_16bit_v1';
+const HERTZ_OPTIONS = [0, 432, 528, 639, 888];
+
+const DEFAULT_STATE = {
+  hasSeenIntro: false,
+  rampageUnlocked: true,
+  townNumber: 1,
+  townAffirmations: 0,
+  questsCompleted: 0,
+  questCompletions: { q1: 0, q2: 0, q3: 0, q4: 0, q5: 0 },
+  townExtras: {
+    townsfolkList: [],
+    animals: [],
+    flowerCount: 0,
+    extraStars: 0,
+    extraClouds: 0,
+    hasBloodFountain: false,
+    skyTheme: 'dusk' // escalates to 'bloodmoon', 'storm', 'eclipse'
+  },
+  affirmations: {
+    default: 'Everything always works out wonderfully for me!'
+  },
+  dungeon: {
+    steps: 0,
+    candlesLit: 0,
+    chestsOpened: 0,
+    monstersBanished: 0
+  },
+  satsLuckActive: false,
+  unreadMail: true,
+  scriptEntries: []
+};
+
+let state = loadState();
+let hzIndex = 0;
+let rampageActive = false;
+let rampageInterval = null;
+
+function loadState() {
+  try {
+    const raw = SafeStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    const parsed = JSON.parse(raw);
+    return {
+      ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+      ...parsed,
+      questCompletions: { ...DEFAULT_STATE.questCompletions, ...(parsed.questCompletions || {}) },
+      townExtras: { ...DEFAULT_STATE.townExtras, ...(parsed.townExtras || {}) },
+      affirmations: { ...DEFAULT_STATE.affirmations, ...(parsed.affirmations || {}) },
+      dungeon: { ...DEFAULT_STATE.dungeon, ...(parsed.dungeon || {}) },
+      scriptEntries: Array.isArray(parsed.scriptEntries) ? parsed.scriptEntries : []
+    };
+  } catch (e) {
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  }
+}
+
+let saveToastTimeout = null;
+function saveState(showIndicator = true) {
+  try {
+    SafeStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    if (showIndicator) {
+      const toast = document.getElementById('save-toast');
+      if (toast) {
+        toast.classList.add('show');
+        clearTimeout(saveToastTimeout);
+        saveToastTimeout = setTimeout(() => toast.classList.remove('show'), 1200);
+      }
+    }
+  } catch (e) {}
+}
+
+// --- 3. 16-BIT HORROR PIXEL DRAWING ENGINE ---
+function adjustHex(hex, amount) {
+  let c = hex.replace('#', '');
+  if (c.length === 3) c = c.split('').map(x => x + x).join('');
+  const num = parseInt(c, 16);
+  let r = Math.min(255, Math.max(0, (num >> 16) + amount));
+  let g = Math.min(255, Math.max(0, ((num >> 8) & 0xff) + amount));
+  let b = Math.min(255, Math.max(0, (num & 0xff) + amount));
+  return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+}
+
+function pxRect(ctx, x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+}
+
+function pxBevel(ctx, x, y, w, h, baseColor, lightShift = 24, darkShift = -34) {
+  const rx = Math.round(x);
+  const ry = Math.round(y);
+  const rw = Math.round(w);
+  const rh = Math.round(h);
+  pxRect(ctx, rx, ry, rw, rh, baseColor);
+  if (rw > 2 && rh > 2) {
+    pxRect(ctx, rx, ry, rw, 1, adjustHex(baseColor, lightShift));
+    pxRect(ctx, rx, ry, 1, rh, adjustHex(baseColor, lightShift));
+    pxRect(ctx, rx, ry + rh - 1, rw, 1, adjustHex(baseColor, darkShift));
+    pxRect(ctx, rx + rw - 1, ry, 1, rh, adjustHex(baseColor, darkShift));
+  }
+}
+
+function renderAllPixelIcons() {
+  document.querySelectorAll('canvas.px-icon').forEach(c => {
+    const type = c.dataset.icon;
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height);
+
+    if (type === 'skull') {
+      pxRect(ctx, 4, 2, 6, 5, '#f2eadf');
+      pxRect(ctx, 3, 4, 8, 4, '#d6c8b6');
+      pxRect(ctx, 4, 5, 2, 2, '#12060a');
+      pxRect(ctx, 8, 5, 2, 2, '#12060a');
+      pxRect(ctx, 5, 9, 4, 3, '#d6c8b6');
+      pxRect(ctx, 6, 10, 1, 2, '#12060a');
+    } else if (type === 'scroll') {
+      pxBevel(ctx, 2, 2, 10, 10, '#d6c8b6', 18, -35);
+      pxRect(ctx, 1, 1, 12, 2, '#b3122c');
+      pxRect(ctx, 1, 11, 12, 2, '#b3122c');
+      pxRect(ctx, 4, 5, 6, 1, '#5e0614');
+      pxRect(ctx, 4, 8, 5, 1, '#5e0614');
+    } else if (type === 'sound') {
+      pxRect(ctx, 2, 4, 3, 4, '#f2eadf');
+      pxRect(ctx, 5, 2, 2, 8, '#ff2a4b');
+      pxRect(ctx, 8, 3, 1, 6, '#9ef01a');
+      pxRect(ctx, 10, 1, 1, 10, '#9ef01a');
+    } else if (type === 'wave') {
+      pxRect(ctx, 1, 6, 2, 2, '#b197fc');
+      pxRect(ctx, 3, 3, 2, 7, '#ff2a4b');
+      pxRect(ctx, 6, 5, 2, 4, '#b197fc');
+      pxRect(ctx, 9, 2, 2, 9, '#ff2a4b');
+    } else if (type === 'bolt') {
+      pxRect(ctx, 6, 1, 4, 4, '#ff758f');
+      pxRect(ctx, 3, 5, 6, 3, '#ff2a4b');
+      pxRect(ctx, 4, 8, 3, 4, '#9ef01a');
+    } else if (type === 'mail') {
+      pxBevel(ctx, 1, 3, 10, 7, '#d6c8b6', 15, -25);
+      pxRect(ctx, 2, 4, 8, 1, '#b3122c');
+      pxRect(ctx, 5, 6, 2, 2, '#ff2a4b');
+    } else if (type === 'moon') {
+      pxRect(ctx, 4, 1, 5, 2, '#ff2a4b');
+      pxRect(ctx, 2, 3, 4, 6, '#ff2a4b');
+      pxRect(ctx, 4, 9, 5, 2, '#ff2a4b');
+      pxRect(ctx, 9, 2, 2, 2, '#f2eadf');
+    } else if (type === 'book') {
+      pxBevel(ctx, 2, 1, 8, 10, '#5e0614', 25, -35);
+      pxRect(ctx, 2, 1, 2, 10, '#12060a');
+      pxRect(ctx, 5, 4, 4, 4, '#f2eadf');
+    } else if (type === 'quest_potion') {
+      pxRect(ctx, 19, 5, 10, 5, '#6e5c4f');
+      pxBevel(ctx, 18, 10, 12, 6, '#a89682', 20, -35);
+      pxBevel(ctx, 10, 16, 12, 12, '#d90429', 30, -45);
+      pxBevel(ctx, 26, 16, 12, 12, '#d90429', 30, -45);
+      pxBevel(ctx, 8, 20, 32, 12, '#9e0b28', 25, -45);
+      pxBevel(ctx, 13, 32, 22, 6, '#5e0614', 20, -40);
+      pxRect(ctx, 12, 19, 3, 7, '#ffccd5');
+    } else if (type === 'quest_fishing') {
+      for (let i = 0; i < 14; i++) {
+        pxRect(ctx, 7 + i * 2, 38 - i * 2, 3, 3, '#6e5c4f');
+      }
+      pxRect(ctx, 34, 11, 1, 14, '#f2eadf');
+      // Fish skeleton icon
+      pxBevel(ctx, 18, 29, 6, 8, '#f2eadf', 20, -30);
+      pxRect(ctx, 20, 31, 2, 2, '#12060a');
+      pxRect(ctx, 24, 32, 11, 2, '#d6c8b6');
+      pxRect(ctx, 26, 29, 2, 8, '#f2eadf');
+      pxRect(ctx, 30, 29, 2, 8, '#f2eadf');
+      pxRect(ctx, 35, 28, 4, 10, '#d6c8b6');
+      pxRect(ctx, 10, 41, 28, 4, '#9e0b28');
+    } else if (type === 'quest_rose') {
+      pxRect(ctx, 23, 24, 3, 19, '#3b242a');
+      pxBevel(ctx, 14, 31, 9, 4, '#5c1c30', 20, -35);
+      pxBevel(ctx, 15, 11, 18, 14, '#5e0614', 20, -35);
+      pxRect(ctx, 19, 14, 10, 7, '#9e0b28');
+      pxRect(ctx, 23, 25, 2, 5, '#ff2a4b');
+    } else if (type === 'quest_barn') {
+      pxBevel(ctx, 8, 22, 32, 20, '#3b0d17', 20, -35);
+      ctx.fillStyle = '#14060a';
+      ctx.beginPath();
+      ctx.moveTo(5, 22);
+      ctx.lineTo(24, 8);
+      ctx.lineTo(43, 22);
+      ctx.fill();
+      pxRect(ctx, 21, 13, 6, 5, '#ff2a4b');
+      pxBevel(ctx, 17, 28, 14, 14, '#1c080e', 15, -25);
+      pxRect(ctx, 20, 31, 8, 8, '#f2eadf');
+      pxRect(ctx, 21, 33, 2, 2, '#12060a');
+      pxRect(ctx, 25, 33, 2, 2, '#12060a');
+    } else if (type === 'quest_cave') {
+      pxBevel(ctx, 6, 12, 36, 30, '#24171c', 18, -35);
+      pxRect(ctx, 14, 20, 20, 22, '#050102');
+      pxRect(ctx, 17, 17, 14, 3, '#050102');
+      pxRect(ctx, 18, 25, 3, 3, '#ff2a4b');
+      pxRect(ctx, 27, 25, 3, 3, '#ff2a4b');
+      pxRect(ctx, 11, 23, 2, 2, '#9ef01a');
+      pxRect(ctx, 35, 23, 2, 2, '#9ef01a');
+    }
+  });
+}
+
+// --- MAIN CHARACTER: SKELETON IN A BLACK TEE SHIRT (NO CUSTOMIZATION) ---
+function drawSkeletonPlayer(ctx, cx, cy, opts = {}) {
+  const scale = opts.scale || 1;
+  const bob = opts.bob || 0;
+  const holdingItem = opts.holdingItem || null;
+  const petReach = opts.petReach || 0;
+  const swordSwing = opts.swordSwing || 0;
+  const kissLean = opts.kissLean || 0;
+  const flipX = opts.flipX ? -1 : 1;
+
+  const boneLight = '#ffffff';
+  const boneMain = '#f2eadf';
+  const boneShade = '#c4b5a2';
+
+  ctx.save();
+  ctx.translate(Math.round(cx + kissLean * 6), Math.round(cy + bob));
+  ctx.scale(scale * flipX, scale);
+
+  // Shadow
+  pxRect(ctx, -8, -2, 16, 3, 'rgba(0, 0, 0, 0.5)');
+
+  // Skeletal Feet & Leg Bones
+  pxRect(ctx, -5, -2, 4, 2, boneMain);
+  pxRect(ctx, 1, -2, 4, 2, boneMain);
+  pxRect(ctx, -4, -9, 2, 7, boneMain);
+  pxRect(ctx, -3, -9, 1, 7, boneShade);
+  pxRect(ctx, 2, -9, 2, 7, boneMain);
+  pxRect(ctx, 3, -9, 1, 7, boneShade);
+  // Pelvis bone
+  pxRect(ctx, -5, -10, 10, 2, boneShade);
+
+  // Black Tee Shirt Torso!
+  pxRect(ctx, -6, -18, 12, 8, '#141417');
+  pxRect(ctx, -5, -18, 10, 7, '#1f2024');
+  pxRect(ctx, -4, -17, 6, 3, '#2e3036');
+  // Small bone rib print on tee shirt
+  pxRect(ctx, -2, -15, 4, 1, boneShade);
+  pxRect(ctx, -2, -13, 4, 1, boneShade);
+
+  // Back Skeletal Arm with Black Tee Sleeve
+  pxRect(ctx, -8, -17, 2, 3, '#141417');
+  pxRect(ctx, -8, -14, 2, 5, boneShade);
+
+  // Front Skeletal Arm with Black Tee Sleeve
+  if (petReach > 0) {
+    ctx.save();
+    ctx.translate(5, -15);
+    const angle = -0.35 - petReach * 0.65;
+    ctx.rotate(angle);
+    pxRect(ctx, -1, -1, 4, 4, '#1f2024');
+    pxRect(ctx, 0, 3, 2, 7, boneMain);
+    pxRect(ctx, 0, 8, 3, 3, boneLight);
+    ctx.restore();
+  } else if (swordSwing > 0 || holdingItem === 'sword') {
+    ctx.save();
+    ctx.translate(5, -15);
+    const swingAngle = swordSwing > 0 ? (-1.3 + swordSwing * 2.1) : -0.55;
+    ctx.rotate(swingAngle);
+    pxRect(ctx, -1, -1, 3, 3, '#1f2024');
+    pxRect(ctx, 0, 2, 2, 4, boneMain);
+    pxRect(ctx, -2, 6, 5, 2, '#ff2a4b');
+    pxBevel(ctx, -1, 8, 3, 15, '#e7f5ff', 30, -35);
+    ctx.restore();
+  } else {
+    const armWave = opts.wave ? -5 : 0;
+    pxRect(ctx, 6, -17 + armWave, 3, 3, '#1f2024');
+    pxRect(ctx, 6, -14 + armWave, 2, 5, boneMain);
+  }
+
+  // Neck vertebra
+  pxRect(ctx, -2, -20, 4, 2, boneShade);
+
+  // 16-Bit Skull Head
+  pxRect(ctx, -6, -30, 12, 9, boneShade);
+  pxRect(ctx, -6, -30, 11, 8, boneMain);
+  pxRect(ctx, -5, -29, 7, 3, boneLight);
+  // Jaw / Teeth
+  pxRect(ctx, -4, -22, 8, 3, boneMain);
+  pxRect(ctx, -3, -21, 1, 2, '#12060a');
+  pxRect(ctx, -1, -21, 1, 2, '#12060a');
+  pxRect(ctx, 1, -21, 1, 2, '#12060a');
+  pxRect(ctx, 3, -21, 1, 2, '#12060a');
+
+  // Eye Sockets with eerie crimson glow
+  pxRect(ctx, -4, -26, 3, 3, '#12060a');
+  pxRect(ctx, -3, -25, 1, 1, '#ff2a4b');
+  pxRect(ctx, 1, -26, 3, 3, '#12060a');
+  pxRect(ctx, 2, -25, 1, 1, '#ff2a4b');
+  // Nasal cavity
+  pxRect(ctx, -1, -23, 2, 1, '#12060a');
+
+  if (kissLean > 0.3) {
+    pxRect(ctx, 5, -22, 2, 2, '#ff2a4b');
+  }
+
+  // Optional held item
+  if (holdingItem === 'potion') {
+    pxBevel(ctx, 7, -19, 6, 6, '#d90429', 35, -35);
+    pxRect(ctx, 9, -21, 2, 2, '#f2eadf');
+  } else if (holdingItem === 'rose') {
+    pxRect(ctx, 8, -19, 1, 7, '#3b242a');
+    pxBevel(ctx, 6, -23, 5, 5, '#5e0614', 25, -35);
+  } else if (holdingItem === 'lantern') {
+    pxBevel(ctx, 7, -16, 5, 7, '#9ef01a', 35, -30);
+    pxRect(ctx, 7, -17, 5, 1, '#14060a');
+  }
+
+  ctx.restore();
+}
+
+// --- HORROR TOWNSFOLK: PUMPKIN HEAD, SKELETON, VAMPIRE, ZOMBIE ---
+const MONSTER_TYPES = ['pumpkin', 'skeleton', 'vampire', 'zombie'];
+const MONSTER_OUTFITS = ['#3b1320', '#24171c', '#2e2040', '#233814', '#4a0412'];
+
+function drawMonsterVillager(ctx, cx, cy, npc, t = 0, flipX = false) {
+  const bob = Math.abs(Math.sin(t * 3.8 + npc.seed)) * 1.4;
+  ctx.save();
+  ctx.translate(Math.round(cx), Math.round(cy + bob));
+  ctx.scale(flipX ? -1 : 1, 1);
+
+  pxRect(ctx, -8, -2, 16, 3, 'rgba(0, 0, 0, 0.45)');
+
+  if (npc.kind === 'skeleton') {
+    drawSkeletonPlayer(ctx, 0, 0, { bob: 0 });
+    ctx.restore();
+    return;
+  }
+
+  // Boots & Legs
+  pxRect(ctx, -6, -4, 5, 4, '#12060a');
+  pxRect(ctx, 1, -4, 5, 4, '#12060a');
+  pxRect(ctx, -5, -9, 10, 5, '#1f1624');
+
+  // Outfit
+  const outCol = npc.outfit || '#3b1320';
+  pxBevel(ctx, -6, -18, 12, 9, outCol, 22, -30);
+
+  if (npc.kind === 'vampire') {
+    // High Dracula Collar & Cape
+    pxRect(ctx, -8, -21, 16, 14, '#140408');
+    pxRect(ctx, -7, -21, 2, 4, '#b3122c');
+    pxRect(ctx, 5, -21, 2, 4, '#b3122c');
+    // Pale Vampire Head
+    pxBevel(ctx, -6, -29, 12, 11, '#d8d2e1', 18, -25);
+    // Widow's peak black hair
+    pxRect(ctx, -6, -31, 12, 3, '#0d0912');
+    pxRect(ctx, -2, -28, 4, 2, '#0d0912');
+    // Glowing red eyes & fangs
+    pxRect(ctx, -3, -24, 2, 2, '#ff2a4b');
+    pxRect(ctx, 2, -24, 2, 2, '#ff2a4b');
+    pxRect(ctx, -2, -20, 1, 2, '#ffffff');
+    pxRect(ctx, 2, -20, 1, 2, '#ffffff');
+  } else if (npc.kind === 'zombie') {
+    // Tattered sleeves & decaying green skin
+    pxRect(ctx, -8, -16, 2, 7, '#6a994e');
+    pxRect(ctx, 6, -16, 3, 7, '#6a994e');
+    pxBevel(ctx, -6, -29, 12, 11, '#6a994e', 20, -30);
+    pxRect(ctx, -6, -31, 12, 3, '#2b211b');
+    // Stitches & uneven eyes
+    pxRect(ctx, -4, -27, 4, 1, '#3b1320');
+    pxRect(ctx, -3, -24, 2, 3, '#fff3bf');
+    pxRect(ctx, 2, -25, 3, 2, '#ff2a4b');
+  } else {
+    // Pumpkin Head!
+    pxRect(ctx, -8, -16, 2, 7, '#24171c');
+    pxRect(ctx, 6, -16, 3, 7, '#24171c');
+    // Stem
+    pxRect(ctx, -1, -33, 3, 3, '#386641');
+    // Carved Jack-o'-lantern head
+    pxBevel(ctx, -7, -30, 14, 12, '#f77f00', 28, -32);
+    pxRect(ctx, -4, -30, 1, 12, '#d62828');
+    pxRect(ctx, 3, -30, 1, 12, '#d62828');
+    // Glowing carved eyes & jagged grin
+    pxRect(ctx, -4, -26, 3, 2, '#fcbf49');
+    pxRect(ctx, 2, -26, 3, 2, '#fcbf49');
+    pxRect(ctx, -4, -22, 8, 2, '#fcbf49');
+    pxRect(ctx, -2, -22, 1, 1, '#f77f00');
+    pxRect(ctx, 1, -21, 1, 1, '#f77f00');
+  }
+
+  ctx.restore();
+}
+
+// --- SKELETAL ANIMALS (ALL ANIMALS ARE SKELETONS; BARN ANIMALS LARGER) ---
+function drawSkeletonAnimal(ctx, cx, cy, type, happyLevel = 1, t = 0, scale = 1) {
+  ctx.save();
+  const bounce = happyLevel >= 2 ? Math.abs(Math.sin(t * 5)) * (happyLevel * 1.1) : 0;
+  ctx.translate(Math.round(cx), Math.round(cy - bounce));
+  ctx.scale(scale, scale);
+
+  const bLight = '#ffffff';
+  const bMain = '#f2eadf';
+  const bShade = '#b8a894';
+  const eyeCol = happyLevel >= 3 ? '#9ef01a' : '#ff2a4b';
+
+  pxRect(ctx, -10, -2, 20, 3, 'rgba(0, 0, 0, 0.45)');
+
+  if (type === 'Skeleton Chicken' || type === 'Skeleton Rooster') {
+    // Ribcage & spine
+    pxRect(ctx, -6, -12, 12, 2, bMain);
+    pxRect(ctx, -5, -10, 2, 5, bMain);
+    pxRect(ctx, -1, -10, 2, 5, bShade);
+    pxRect(ctx, 3, -10, 2, 5, bMain);
+    // Bird Skull
+    pxBevel(ctx, -9, -18, 7, 7, bMain, 18, -28);
+    pxRect(ctx, -12, -15, 3, 2, bShade);
+    pxRect(ctx, -8, -16, 2, 2, '#12060a');
+    pxRect(ctx, -8, -16, 1, 1, eyeCol);
+    if (type === 'Skeleton Rooster') {
+      pxRect(ctx, -7, -21, 4, 3, '#b3122c');
+      pxRect(ctx, 6, -16, 4, 2, bMain);
+      pxRect(ctx, 7, -14, 4, 2, bShade);
+    }
+    pxRect(ctx, -3, -5, 1, 5, bMain);
+    pxRect(ctx, 2, -5, 1, 5, bMain);
+  } else if (type === 'Skeleton Sheep' || type === 'Skeleton Goat') {
+    // Spine & Ribcage
+    pxRect(ctx, -11, -15, 22, 3, bMain);
+    for (let rx = -9; rx <= 7; rx += 4) {
+      pxRect(ctx, rx, -12, 2, 7, rx % 8 === 0 ? bMain : bShade);
+    }
+    // Horned Skull
+    pxBevel(ctx, -16, -18, 8, 8, bMain, 20, -28);
+    pxRect(ctx, -15, -22, 2, 4, bShade);
+    pxRect(ctx, -11, -22, 2, 4, bShade);
+    pxRect(ctx, -15, -16, 2, 2, '#12060a');
+    pxRect(ctx, -15, -16, 1, 1, eyeCol);
+    // Bone Legs
+    pxRect(ctx, -8, -5, 2, 5, bMain);
+    pxRect(ctx, 6, -5, 2, 5, bMain);
+  } else if (type === 'Skeleton Cow') {
+    pxRect(ctx, -13, -18, 26, 3, bMain);
+    for (let rx = -11; rx <= 9; rx += 4) {
+      pxRect(ctx, rx, -15, 2, 9, rx % 8 === 0 ? bMain : bShade);
+    }
+    pxBevel(ctx, -19, -20, 9, 9, bMain, 20, -28);
+    pxRect(ctx, -18, -23, 2, 3, bLight);
+    pxRect(ctx, -12, -23, 2, 3, bLight);
+    pxRect(ctx, -17, -18, 2, 2, '#12060a');
+    pxRect(ctx, -17, -18, 1, 1, eyeCol);
+    pxRect(ctx, -10, -6, 2, 6, bMain);
+    pxRect(ctx, 7, -6, 2, 6, bMain);
+  } else if (type === 'Skeleton Pig') {
+    pxRect(ctx, -11, -15, 22, 3, bMain);
+    for (let rx = -9; rx <= 7; rx += 4) {
+      pxRect(ctx, rx, -12, 2, 7, bShade);
+    }
+    pxBevel(ctx, -16, -16, 8, 8, bMain, 20, -28);
+    pxRect(ctx, -18, -13, 2, 3, bShade);
+    pxRect(ctx, -14, -14, 2, 2, '#12060a');
+    pxRect(ctx, -14, -14, 1, 1, eyeCol);
+    pxRect(ctx, 11, -15, 3, 2, bShade);
+    pxRect(ctx, -7, -5, 2, 5, bMain);
+    pxRect(ctx, 5, -5, 2, 5, bMain);
+  } else if (type === 'Skeleton Cat' || type === 'Skeleton Dog') {
+    const len = type === 'Skeleton Dog' ? 20 : 16;
+    pxRect(ctx, -len / 2, -13, len, 2, bMain);
+    for (let rx = -len / 2 + 2; rx <= len / 2 - 4; rx += 4) {
+      pxRect(ctx, rx, -11, 2, 6, bShade);
+    }
+    pxBevel(ctx, -len / 2 - 4, -18, 8, 8, bMain, 20, -28);
+    if (type === 'Skeleton Cat') {
+      pxRect(ctx, -len / 2 - 4, -20, 2, 2, bMain);
+      pxRect(ctx, -len / 2 + 2, -20, 2, 2, bMain);
+    }
+    pxRect(ctx, -len / 2 - 2, -16, 2, 2, '#12060a');
+    pxRect(ctx, -len / 2 - 2, -16, 1, 1, eyeCol);
+    pxRect(ctx, len / 2, -17, 2, 7, bMain);
+    pxRect(ctx, -len / 2 + 2, -5, 2, 5, bMain);
+    pxRect(ctx, len / 2 - 4, -5, 2, 5, bMain);
+  } else if (type === 'Skeletal Nightmare') {
+    // Scary SATS Rare: Flaming Skeletal Hell-Steed
+    pxRect(ctx, -12, -16, 24, 3, '#f2eadf');
+    for (let rx = -10; rx <= 8; rx += 4) {
+      pxRect(ctx, rx, -13, 2, 8, '#d6c8b6');
+    }
+    pxBevel(ctx, -17, -22, 9, 9, '#f2eadf', 20, -28);
+    pxRect(ctx, -15, -28, 2, 6, '#ff2a4b');
+    pxRect(ctx, -15, -19, 2, 2, '#ff2a4b');
+    pxRect(ctx, -8, -22, 3, 9, '#ff2a4b');
+    pxRect(ctx, 11, -17, 4, 8, '#ff2a4b');
+    pxRect(ctx, -8, -5, 2, 5, '#f2eadf');
+    pxRect(ctx, 6, -5, 2, 5, '#f2eadf');
+  } else if (type === 'Bone Wyrm') {
+    // Scary SATS Rare: Skeletal Shadow Dragon
+    pxRect(ctx, -13, -15, 26, 3, '#f2eadf');
+    for (let rx = -11; rx <= 9; rx += 4) {
+      pxRect(ctx, rx, -12, 2, 7, '#c4b5a2');
+    }
+    pxBevel(ctx, -19, -22, 10, 9, '#f2eadf', 20, -28);
+    pxRect(ctx, -15, -26, 2, 4, '#b3122c');
+    pxRect(ctx, -12, -25, 2, 3, '#b3122c');
+    // Tattered Bat-Bone Wings
+    pxBevel(ctx, -4, -27, 13, 12, '#3b1320', 20, -35);
+    pxRect(ctx, -3, -27, 2, 12, '#f2eadf');
+    pxRect(ctx, 4, -27, 2, 12, '#f2eadf');
+    pxRect(ctx, 13, -14, 8, 2, '#f2eadf');
+    pxRect(ctx, -16, -19, 2, 2, '#ff2a4b');
+    pxRect(ctx, -8, -5, 2, 5, '#f2eadf');
+    pxRect(ctx, 6, -5, 2, 5, '#f2eadf');
+  }
+
+  ctx.restore();
+}
+
+// --- HEADLESS HORSEMAN CLARA (MAYOR IN HORROR EDITION) ---
+function drawHeadlessHorsemanClara(ctx, cx, cy, t = 0, flipX = true) {
+  const bob = Math.abs(Math.sin(t * 3.8)) * 1.5;
+  ctx.save();
+  ctx.translate(Math.round(cx), Math.round(cy + bob));
+  ctx.scale(flipX ? -1 : 1, 1);
+
+  pxRect(ctx, -10, -2, 20, 3, 'rgba(0, 0, 0, 0.5)');
+
+  // Dark Gothic Riding Boots & Trousers
+  pxRect(ctx, -6, -5, 5, 5, '#0a0406');
+  pxRect(ctx, 1, -5, 5, 5, '#0a0406');
+  pxRect(ctx, -5, -10, 10, 5, '#1f1218');
+
+  // Flowing Crimson-Black Horseman Cloak & Coat
+  pxBevel(ctx, -8, -21, 16, 13, '#2b0914', 20, -35);
+  pxBevel(ctx, -6, -20, 12, 10, '#5e0614', 25, -35);
+  pxRect(ctx, -1, -20, 2, 10, '#d6c8b6');
+
+  // Raised Collar with NO HEAD on shoulders!
+  pxRect(ctx, -6, -23, 12, 3, '#140408');
+  pxRect(ctx, -3, -22, 6, 2, '#ff2a4b');
+
+  // Arm holding her glowing Jack-o'-Lantern head under her arm!
+  pxRect(ctx, 6, -19, 3, 7, '#2b0914');
+  const lanternBob = Math.sin(t * 5) * 1.5;
+  pxBevel(ctx, 6, -17 + lanternBob, 11, 10, '#f77f00', 30, -35);
+  pxRect(ctx, 10, -20 + lanternBob, 3, 3, '#386641');
+  pxRect(ctx, 8, -14 + lanternBob, 2, 2, '#ffe066');
+  pxRect(ctx, 13, -14 + lanternBob, 2, 2, '#ffe066');
+  pxRect(ctx, 8, -10 + lanternBob, 7, 2, '#ffe066');
+
+  ctx.restore();
+}
+
+function drawPixelHeart(ctx, x, y, size = 1, color = '#ff2a4b') {
+  ctx.save();
+  ctx.translate(Math.round(x), Math.round(y));
+  ctx.scale(size, size);
+  pxRect(ctx, -3, -2, 2, 2, color);
+  pxRect(ctx, 1, -2, 2, 2, color);
+  pxRect(ctx, -4, 0, 8, 2, color);
+  pxRect(ctx, -3, 2, 6, 2, color);
+  pxRect(ctx, -1, 4, 2, 1, color);
+  pxRect(ctx, -2, -1, 1, 1, '#fff0f3');
+  ctx.restore();
+}
+
+// --- 4. HAUNTED TOWN SCENE (GETS SCARIER AS AFFIRMATIONS INCREASE!) ---
+function drawTownScene(ctx, w, h, progressRatio, animTime, overrideOpts = {}) {
+  const p = Math.max(0, Math.min(1, progressRatio));
+  const qc = state.questCompletions || { q1: 0, q2: 0, q3: 0, q4: 0, q5: 0 };
+  const extras = state.townExtras || { townsfolkList: [], animals: [], flowerCount: 0, hasBloodFountain: false, skyTheme: 'dusk' };
+
+  // Escalate sky horror as affirmations grow
+  let skyTheme = overrideOpts.forceSky || extras.skyTheme || 'dusk';
+  if (!overrideOpts.forceSky) {
+    if (p >= 0.7) skyTheme = 'eclipse';
+    else if (p >= 0.4) skyTheme = 'bloodmoon';
+    else if (p >= 0.15 && skyTheme === 'dusk') skyTheme = 'storm';
+  }
+
+  // Proportional vertical anchors so tall mobile screens don't leave a giant empty grey slab
+  const horizonY = Math.round(h * 0.49);
+  const pathTopY = Math.round(h * 0.65);
+  const pathH = Math.max(24, Math.round(h * 0.11));
+  const bBaseY = horizonY + 20;
+
+  let skyTop, skyMid, skyBot;
+  if (skyTheme === 'eclipse') {
+    skyTop = '#050103'; skyMid = '#1f040b'; skyBot = '#4a0818';
+  } else if (skyTheme === 'bloodmoon') {
+    skyTop = '#0d0409'; skyMid = '#3b0918'; skyBot = '#781128';
+  } else if (skyTheme === 'storm') {
+    skyTop = '#12101a'; skyMid = '#282238'; skyBot = '#463959';
+  } else {
+    skyTop = '#1c1824'; skyMid = '#383047'; skyBot = '#5c506e';
+  }
+
+  const grad = ctx.createLinearGradient(0, 0, 0, horizonY + 8);
+  grad.addColorStop(0, skyTop);
+  grad.addColorStop(0.55, skyMid);
+  grad.addColorStop(1, skyBot);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, horizonY + 8);
+
+  // Blood Stars & Eerie Blood Moon / Eclipse
+  const totalStars = 14 + (extras.extraStars || 0) + Math.floor(p * 20);
+  for (let s = 0; s < totalStars; s++) {
+    const sx = (s * 47 + 13) % w;
+    const sy = 8 + ((s * 29) % Math.max(24, horizonY - 36));
+    if (Math.sin(animTime * 4 + s) > -0.3) {
+      pxRect(ctx, sx, sy, 2, 2, s % 3 === 0 ? '#ff2a4b' : '#f2eadf');
+    }
+  }
+
+  if (skyTheme === 'eclipse') {
+    pxRect(ctx, 344, 14, 24, 24, '#ff2a4b');
+    pxRect(ctx, 347, 17, 18, 18, '#050103');
+  } else {
+    pxRect(ctx, 346, 16, 22, 22, 'rgba(255, 42, 75, 0.28)');
+    pxRect(ctx, 349, 19, 16, 16, '#d90429');
+    pxRect(ctx, 352, 22, 6, 5, '#ff4d6d');
+  }
+
+  // Ominous Storm Clouds
+  const cMain = p > 0.4 ? '#2b131d' : '#3d344a';
+  const cShade = '#14080e';
+  const totalClouds = 2 + Math.min(8, (extras.extraClouds || 0) + Math.floor(p * 4));
+  for (let c = 0; c < totalClouds; c++) {
+    const cloudX = ((animTime * (7 + (c % 3)) + c * 85) % (w + 80)) - 50;
+    const cloudY = 14 + (c % 3) * Math.max(10, Math.floor((horizonY - 45) / 3));
+    pxRect(ctx, cloudX, cloudY + 2, 40, 8, cShade);
+    pxRect(ctx, cloudX + 2, cloudY, 36, 7, cMain);
+    pxRect(ctx, cloudX + 8, cloudY - 5, 22, 6, cMain);
+  }
+
+  // Jagged Haunted Mountains
+  ctx.fillStyle = p > 0.4 ? '#17080e' : '#221c2b';
+  ctx.beginPath();
+  ctx.moveTo(0, horizonY);
+  ctx.lineTo(55, horizonY - 50);
+  ctx.lineTo(135, horizonY - 16);
+  ctx.lineTo(225, horizonY - 58);
+  ctx.lineTo(315, horizonY - 20);
+  ctx.lineTo(395, horizonY - 52);
+  ctx.lineTo(w, horizonY - 30);
+  ctx.lineTo(w, horizonY + 10);
+  ctx.lineTo(0, horizonY + 10);
+  ctx.fill();
+
+  // Dead Ash / Crimson-Tinted Ground
+  const groundBase = p < 0.25 ? '#3b3538' : p < 0.6 ? '#2b1c22' : '#1f0d13';
+  const groundTuft = p < 0.25 ? '#52494d' : '#5e0614';
+  pxRect(ctx, 0, horizonY, w, h - horizonY, groundBase);
+  for (let gx = 6; gx < w; gx += 22) {
+    pxRect(ctx, gx, horizonY + 8, 4, 2, groundTuft);
+    pxRect(ctx, gx + 10, horizonY + 24, 5, 2, groundTuft);
+    pxRect(ctx, gx + 4, Math.min(h - 10, pathTopY + pathH + 14), 4, 2, groundTuft);
+  }
+
+  // Cracked Cobblestone / Bone-Dust Path
+  pxRect(ctx, 0, pathTopY - 1, w, pathH + 2, '#14080c');
+  pxRect(ctx, 0, pathTopY, w, pathH, '#4a3d42');
+  for (let sx = 6; sx < w; sx += 18) {
+    pxBevel(ctx, sx, pathTopY + 3, 12, Math.max(5, Math.floor(pathH * 0.25)), '#66555c', 12, -25);
+    pxBevel(ctx, sx + 7, pathTopY + Math.floor(pathH * 0.54), 13, Math.max(5, Math.floor(pathH * 0.25)), '#57484e', 12, -25);
+  }
+
+  // --- BUILDING 1 (Haunted Crypt Cottage) ---
+  const b1Haunted = qc.q1 > 0 || p >= 0.15;
+  pxRect(ctx, 24, bBaseY, 92, 4, 'rgba(0,0,0,0.5)');
+  pxBevel(ctx, 26, bBaseY - 54, 88, 54, b1Haunted ? '#2b1720' : '#4f484b', 15, -30);
+  ctx.fillStyle = b1Haunted ? '#120408' : '#2e292b';
+  ctx.beginPath();
+  ctx.moveTo(19, bBaseY - 54);
+  ctx.lineTo(70, bBaseY - 86);
+  ctx.lineTo(121, bBaseY - 54);
+  ctx.fill();
+  pxBevel(ctx, 62, bBaseY - 28, 16, 28, '#14060a', 12, -25);
+  if (b1Haunted) {
+    // Glowing blood-red windows & bats
+    pxBevel(ctx, 36, bBaseY - 43, 17, 14, '#ff2a4b', 20, -40);
+    pxBevel(ctx, 87, bBaseY - 43, 17, 14, '#ff2a4b', 20, -40);
+    pxRect(ctx, 35, bBaseY - 29, 19, 4, '#5e0614');
+    pxRect(ctx, 86, bBaseY - 29, 19, 4, '#5e0614');
+  } else {
+    pxRect(ctx, 36, bBaseY - 43, 17, 14, '#1a1618');
+    pxRect(ctx, 87, bBaseY - 43, 17, 14, '#1a1618');
+  }
+
+  // --- BUILDING 2 (Gothic Clocktower Manor) ---
+  const b2Haunted = qc.q3 > 0 || p >= 0.35;
+  pxRect(ctx, 158, bBaseY, 98, 4, 'rgba(0,0,0,0.5)');
+  pxBevel(ctx, 160, bBaseY - 68, 94, 68, b2Haunted ? '#24121c' : '#4a4346', 15, -30);
+  pxBevel(ctx, 190, bBaseY - 97, 34, 29, b2Haunted ? '#24121c' : '#4a4346', 15, -28);
+  ctx.fillStyle = b2Haunted ? '#3b0614' : '#292426';
+  ctx.beginPath();
+  ctx.moveTo(153, bBaseY - 68);
+  ctx.lineTo(207, bBaseY - 96);
+  ctx.lineTo(261, bBaseY - 68);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(186, bBaseY - 97);
+  ctx.lineTo(207, bBaseY - 120);
+  ctx.lineTo(228, bBaseY - 97);
+  ctx.fill();
+
+  // Eerie Ominous Clock Face
+  pxBevel(ctx, 200, bBaseY - 90, 14, 14, b2Haunted ? '#ff2a4b' : '#665d61', 15, -25);
+  if (b2Haunted) {
+    pxRect(ctx, 206, bBaseY - 88, 2, 6, '#050102');
+    pxRect(ctx, 206, bBaseY - 83, 5, 2, '#050102');
+    pxBevel(ctx, 170, bBaseY - 53, 17, 16, '#9ef01a', 20, -35);
+    pxBevel(ctx, 227, bBaseY - 53, 17, 16, '#9ef01a', 20, -35);
+  }
+  pxBevel(ctx, 197, bBaseY - 32, 20, 32, '#12060a', 15, -28);
+
+  // --- BUILDING 3 (Vampire Sanctum) ---
+  const b3Haunted = qc.q5 > 0 || p >= 0.55;
+  pxRect(ctx, 296, bBaseY, 94, 4, 'rgba(0,0,0,0.5)');
+  pxBevel(ctx, 298, bBaseY - 52, 90, 52, b3Haunted ? '#1f0d17' : '#4f484b', 15, -30);
+  ctx.fillStyle = b3Haunted ? '#2e0510' : '#2b2628';
+  ctx.beginPath();
+  ctx.moveTo(292, bBaseY - 52);
+  ctx.lineTo(343, bBaseY - 84);
+  ctx.lineTo(394, bBaseY - 52);
+  ctx.fill();
+  pxBevel(ctx, 335, bBaseY - 28, 16, 28, '#12060a', 15, -25);
+  if (b3Haunted) {
+    pxBevel(ctx, 308, bBaseY - 42, 18, 14, '#ff2a4b', 25, -35);
+    pxBevel(ctx, 360, bBaseY - 42, 18, 14, '#ff2a4b', 25, -35);
+  }
+
+  // --- BUBBLING BLOOD FOUNTAIN ---
+  if (extras.hasBloodFountain || p >= 0.25) {
+    pxBevel(ctx, 126, bBaseY + 2, 28, 10, '#3d3438', 15, -30);
+    pxRect(ctx, 130, bBaseY - 2, 20, 4, '#b3122c');
+    pxBevel(ctx, 138, bBaseY - 11, 4, 11, '#52464b', 15, -25);
+    const sp = Math.sin(animTime * 8) * 2;
+    pxRect(ctx, 133, bBaseY - 12 + sp, 3, 8, '#ff2a4b');
+    pxRect(ctx, 144, bBaseY - 12 - sp, 3, 8, '#d90429');
+  } else {
+    pxBevel(ctx, 128, bBaseY + 5, 24, 7, '#3b3538', 12, -25);
+  }
+
+  // --- GNARLY DEAD TREES, TOMBSTONES & DEAD ROSES ---
+  [10, 148, 276, 404].forEach((tx, idx) => {
+    pxRect(ctx, tx - 3, bBaseY - 28, 6, 30, '#1c1215');
+    pxRect(ctx, tx - 11, bBaseY - 26, 9, 2, '#1c1215');
+    pxRect(ctx, tx + 3, bBaseY - 31, 10, 2, '#1c1215');
+    pxRect(ctx, tx - 8, bBaseY - 36, 2, 10, '#1c1215');
+    if (p >= 0.2 + idx * 0.1) {
+      // Glowing jack-o-lantern or skull hanging from dead branch
+      pxBevel(ctx, tx + 8, bBaseY - 29, 6, 6, '#f77f00', 20, -30);
+    }
+  });
+
+  // Tombstones appear as the town gets scarier!
+  const tombCount = Math.min(8, Math.floor(p * 10));
+  const lowerGrassY = Math.min(h - 14, pathTopY + pathH + 22);
+  for (let tb = 0; tb < tombCount; tb++) {
+    const tbx = 22 + tb * 52;
+    const tby = tb % 2 === 0 ? bBaseY + 10 : lowerGrassY;
+    pxBevel(ctx, tbx, tby - 10, 10, 12, '#5c5357', 15, -25);
+    pxRect(ctx, tbx + 4, tby - 8, 2, 6, '#14080c');
+    pxRect(ctx, tbx + 2, tby - 6, 6, 2, '#14080c');
+  }
+
+  const totalDeadFlowers = Math.min(40, Math.max(extras.flowerCount || 0, Math.floor(p * 32)));
+  for (let i = 0; i < totalDeadFlowers; i++) {
+    const fx = (i * 57 + 19) % (w - 20) + 10;
+    const fy = i % 2 === 0 ? bBaseY + 8 + (i % 7) : Math.min(h - 10, pathTopY + pathH + 8 + (i % 24));
+    pxRect(ctx, fx, fy, 2, 4, '#2b181d');
+    pxRect(ctx, fx - 1, fy - 1, 4, 2, '#5e0614');
+  }
+
+  // --- SKELETAL BARN ANIMALS ROAMING TOWN ---
+  const animalSpots = [
+    { x: 54, y: lowerGrassY },
+    { x: 120, y: bBaseY + 14 },
+    { x: 255, y: lowerGrassY + 4 },
+    { x: 175, y: lowerGrassY + 6 },
+    { x: 370, y: lowerGrassY + 4 },
+    { x: 305, y: lowerGrassY }
+  ];
+  const unlockedAnimals = extras.animals || [];
+  unlockedAnimals.forEach((animType, idx) => {
+    const spot = animalSpots[idx % animalSpots.length];
+    const wanderX = spot.x + Math.sin(animTime * 1.3 + idx * 2) * 10;
+    drawSkeletonAnimal(ctx, wanderX, spot.y, animType, 2, animTime + idx, 1.05);
+  });
+
+  // --- RANDOMLY GENERATED HORROR TOWNSFOLK (Pumpkin Head, Skeleton, Vampire, Zombie) ---
+  if (!overrideOpts.hideTownsfolk) {
+    const list = extras.townsfolkList || [];
+    list.forEach((npc, idx) => {
+      const walkX = npc.baseX + Math.sin(animTime * 1.1 + idx) * 14;
+      const walkY = pathTopY + Math.min(pathH - 4, 14 + (idx % 3) * 5);
+      drawMonsterVillager(ctx, walkX, walkY, npc, animTime);
+    });
+  }
+
+  // --- SKELETON PLAYER IN BLACK TEE SHIRT ---
+  if (!overrideOpts.hidePlayer) {
+    const px = overrideOpts.playerX ?? 210;
+    const py = overrideOpts.playerY ?? (pathTopY + Math.round(pathH * 0.68));
+    const bob = Math.abs(Math.sin(animTime * 3.5)) * 1.2;
+    drawSkeletonPlayer(ctx, px, py, {
+      bob,
+      holdingItem: overrideOpts.holdingItem || null
+    });
+  }
+
+  // --- BRIDGE OF INCIDENTS CRIMSON ORB ---
+  if (!overrideOpts.hideOrb) {
+    updateAndDrawBridgeOrb(ctx, w, h, animTime);
+  }
+}
+
+// --- 4B. BRIDGE OF INCIDENTS FLOATING ORBS ---
+let bridgeOrb = null;
+let bridgeBanner = null;
+
+function updateAndDrawBridgeOrb(ctx, w, h, t) {
+  if (!bridgeOrb && Math.random() < 0.0001) {
+    const fromLeft = Math.random() < 0.5;
+    bridgeOrb = {
+      x: fromLeft ? -12 : w + 12,
+      y: 38 + Math.random() * 95,
+      vx: fromLeft ? (24 + Math.random() * 14) : -(24 + Math.random() * 14),
+      phase: Math.random() * 6.28
+    };
+  }
+
+  if (bridgeOrb) {
+    bridgeOrb.x += bridgeOrb.vx * 0.016;
+    const drawY = bridgeOrb.y + Math.sin(t * 4 + bridgeOrb.phase) * 8;
+    bridgeOrb.currentY = drawY;
+
+    ctx.save();
+    ctx.fillStyle = 'rgba(255, 42, 75, 0.32)';
+    ctx.beginPath();
+    ctx.arc(bridgeOrb.x, drawY, 13 + Math.sin(t * 8) * 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    pxRect(ctx, bridgeOrb.x - 5, drawY - 5, 10, 10, '#ff2a4b');
+    pxRect(ctx, bridgeOrb.x - 3, drawY - 3, 6, 6, '#fff0f3');
+    pxRect(ctx, bridgeOrb.x - 1, drawY - 8, 2, 16, '#ff758f');
+    pxRect(ctx, bridgeOrb.x - 8, drawY - 1, 16, 2, '#ff758f');
+    ctx.restore();
+
+    if (bridgeOrb.x < -30 || bridgeOrb.x > w + 30) {
+      bridgeOrb = null;
+    }
+  }
+
+  if (bridgeBanner && bridgeBanner.timer > 0) {
+    bridgeBanner.timer -= 0.016;
+    ctx.save();
+    pxBevel(ctx, 18, 8, w - 36, 24, '#1c080e', 20, -25);
+    ctx.strokeStyle = '#ff2a4b';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(18, 8, w - 36, 24);
+    ctx.font = 'bold 8px "Press Start 2P", monospace';
+    ctx.fillStyle = '#ff758f';
+    ctx.textAlign = 'center';
+    ctx.fillText(bridgeBanner.text, w / 2, 23);
+    ctx.restore();
+  }
+}
+
+function handleCanvasOrbClick(canvas, clientX, clientY) {
+  if (!bridgeOrb) return false;
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+  const cx = (clientX - rect.left) * scaleX;
+  const cy = (clientY - rect.top) * scaleY;
+  const dist = Math.hypot(cx - bridgeOrb.x, cy - (bridgeOrb.currentY || bridgeOrb.y));
+
+  if (dist <= 26) {
+    SoundFX.orbChime();
+    const ox = bridgeOrb.x;
+    const oy = bridgeOrb.currentY || bridgeOrb.y;
+    bridgeOrb = null;
+    bridgeBanner = { text: 'I gave your manifestation a little boost. (+2)', timer: 3.4 };
+    incrementTownAffirmation(2);
+    for (let i = 0; i < 14; i++) {
+      spawnFloatingParticle(ox + (Math.random() - 0.5) * 30, oy, '*', '#ff2a4b');
+    }
+    if (document.getElementById('screen-town').classList.contains('active') && state.townAffirmations >= 20000) {
+      checkTownFinaleOrReturn();
+    }
+    return true;
+  }
+  return false;
+}
+
+['canvas-town', 'canvas-quest'].forEach(cid => {
+  const cEl = document.getElementById(cid);
+  if (cEl) {
+    cEl.addEventListener('pointerdown', (e) => {
+      handleCanvasOrbClick(cEl, e.clientX, e.clientY);
+    });
+  }
+});
+
+// --- 5. CUTSCENE ENGINE ---
+let currentCutscene = null;
+let cutsceneStepIdx = 0;
+let cutsceneAnimId = null;
+
+function playCutscene(sceneConfig) {
+  currentCutscene = sceneConfig;
+  cutsceneStepIdx = 0;
+  showScreen('screen-cutscene');
+  updateCutsceneDialogue();
+
+  const canvas = document.getElementById('canvas-cutscene');
+  const ctx = canvas.getContext('2d');
+  const startTime = performance.now();
+
+  if (cutsceneAnimId) cancelAnimationFrame(cutsceneAnimId);
+  function loop(now) {
+    if (!currentCutscene) return;
+    const elapsed = (now - startTime) / 1000;
+    renderCutsceneFrame(ctx, canvas.width, canvas.height, currentCutscene.type, elapsed);
+    cutsceneAnimId = requestAnimationFrame(loop);
+  }
+  cutsceneAnimId = requestAnimationFrame(loop);
+}
+
+function updateCutsceneDialogue() {
+  if (!currentCutscene) return;
+  const step = currentCutscene.steps[cutsceneStepIdx];
+  const spk = document.getElementById('cutscene-speaker');
+  const txt = document.getElementById('cutscene-text');
+  const stp = document.getElementById('cutscene-step');
+  const btn = document.getElementById('btn-cutscene-next');
+  if (spk) spk.textContent = step.speaker;
+  if (txt) txt.textContent = step.text;
+  if (stp) stp.textContent = `${cutsceneStepIdx + 1} / ${currentCutscene.steps.length}`;
+  if (btn) {
+    btn.textContent = cutsceneStepIdx === currentCutscene.steps.length - 1
+      ? (currentCutscene.finishLabel || 'Continue')
+      : 'Next';
+  }
+}
+
+const btnCutsceneNext = document.getElementById('btn-cutscene-next');
+if (btnCutsceneNext) {
+  btnCutsceneNext.addEventListener('click', () => {
+    if (!currentCutscene) return;
+    SoundFX.tap(cutsceneStepIdx * 2);
+    if (cutsceneStepIdx < currentCutscene.steps.length - 1) {
+      cutsceneStepIdx++;
+      updateCutsceneDialogue();
+    } else {
+      const onComplete = currentCutscene.onComplete;
+      currentCutscene = null;
+      if (cutsceneAnimId) cancelAnimationFrame(cutsceneAnimId);
+      if (onComplete) onComplete();
+    }
+  });
+}
+
+function renderCutsceneFrame(ctx, w, h, type, t) {
+  ctx.clearRect(0, 0, w, h);
+
+  const pathTopY = Math.round(h * 0.65);
+  const pathH = Math.max(24, Math.round(h * 0.11));
+  const actorY = pathTopY + Math.round(pathH * 0.78);
+
+  if (type === 'intro' || type === 'town_finale') {
+    const p = type === 'town_finale' ? 1.0 : 0.05;
+    drawTownScene(ctx, w, h, p, t, {
+      playerX: 162,
+      playerY: actorY,
+      hideTownsfolk: type === 'intro',
+      hideOrb: true
+    });
+    drawHeadlessHorsemanClara(ctx, 250, actorY, t, true);
+    drawPixelHeart(ctx, 250, actorY - 40 + Math.sin(t * 4) * 3, 1.35, '#ff2a4b');
+  } else if (type === 'wagon_travel') {
+    const sky = ctx.createLinearGradient(0, 0, 0, 125);
+    sky.addColorStop(0, '#090306');
+    sky.addColorStop(1, '#3b0918');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, 125);
+    pxRect(ctx, 0, 125, w, h - 125, '#1f0d13');
+    pxRect(ctx, 0, 148, w, 24, '#362c30');
+
+    for (let i = 0; i < 7; i++) {
+      const tx = ((i * 75 - t * 65) % (w + 60) + (w + 60)) % (w + 60) - 30;
+      pxRect(ctx, tx, 95, 6, 30, '#14080c');
+      pxRect(ctx, tx - 8, 99, 8, 2, '#14080c');
+      pxRect(ctx, tx + 6, 97, 8, 2, '#14080c');
+    }
+
+    const wx = 190;
+    const wy = 152;
+    const bounce = Math.abs(Math.sin(t * 14)) * 2;
+    // Skeletal Horse pulling Hearse Wagon
+    drawSkeletonAnimal(ctx, wx + 66, wy + 4 - bounce * 0.5, 'Skeletal Nightmare', 2, t, 1.3);
+    pxBevel(ctx, wx - 32, wy - 26 - bounce, 68, 24, '#1c080e', 18, -35);
+    pxRect(ctx, wx - 28, wy - 32 - bounce, 60, 6, '#5e0614');
+    drawSkeletonPlayer(ctx, wx, wy - 14 - bounce, { bob: 0, scale: 0.95 });
+    pxBevel(ctx, wx - 24, wy - 5, 16, 16, '#2b1720', 15, -25);
+    pxBevel(ctx, wx + 14, wy - 5, 16, 16, '#2b1720', 15, -25);
+  } else if (type === 'q1_potions') {
+    drawTownScene(ctx, w, h, 0.35, t, { playerX: 112, playerY: actorY, holdingItem: 'potion', hideTownsfolk: true, hideOrb: true });
+    const potionCols = ['#d90429', '#f8f9fa', '#141417', '#6c757d', '#ff758f'];
+    const sampleNpcs = [
+      { kind: 'pumpkin', outfit: '#3b1320', seed: 1 },
+      { kind: 'vampire', outfit: '#2e2040', seed: 2 },
+      { kind: 'zombie', outfit: '#233814', seed: 3 }
+    ];
+    sampleNpcs.forEach((npc, idx) => {
+      const vx = 188 + idx * 62;
+      drawMonsterVillager(ctx, vx, actorY, npc, t + idx, true);
+      pxBevel(ctx, vx - 14, actorY - 16, 6, 6, potionCols[idx], 30, -35);
+      drawPixelHeart(ctx, vx, actorY - 42 + Math.sin(t * 5 + idx) * 3, 1.1, '#ff2a4b');
+    });
+  } else if (type === 'q2_fishwave') {
+    const sky = ctx.createLinearGradient(0, 0, 0, 96);
+    sky.addColorStop(0, '#0d0409');
+    sky.addColorStop(1, '#4a0818');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, 96);
+    pxRect(ctx, 0, 96, w, h - 96, '#5e0614');
+
+    const waveX = ((t * 145) % (w + 150)) - 75;
+    ctx.fillStyle = '#9e0b28';
+    ctx.beginPath();
+    ctx.arc(waveX, 134, 44, Math.PI, 0);
+    ctx.fill();
+    pxRect(ctx, waveX - 44, 134, 88, 42, '#9e0b28');
+
+    drawSkeletonPlayer(ctx, waveX, 94 + Math.sin(t * 12) * 3, { bob: 0, wave: true });
+    for (let i = 0; i < 6; i++) {
+      const fx = waveX - 30 + (i % 3) * 28 + Math.sin(t * 8 + i) * 6;
+      const fy = 114 + Math.floor(i / 3) * 18;
+      drawHorrorCatchSprite(ctx, { kind: i % 2 === 0 ? 'fish_skel' : 'eyeball' }, fx, fy, 0.95);
+    }
+  } else if (type === 'q3_rosegift') {
+    drawTownScene(ctx, w, h, 0.45, t, { playerX: 175, playerY: actorY, holdingItem: 'rose', hideTownsfolk: true, hideOrb: true });
+    drawMonsterVillager(ctx, 232, actorY, { kind: 'vampire', outfit: '#4a0412', seed: 2 }, t, true);
+    drawPixelHeart(ctx, 204, actorY - 44 + Math.sin(t * 5) * 3, 1.35, '#ff2a4b');
+  } else if (type === 'q4_animal_kiss') {
+    const sky = ctx.createLinearGradient(0, 0, 0, 122);
+    sky.addColorStop(0, '#0d0409');
+    sky.addColorStop(1, '#3b0918');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, 122);
+    pxRect(ctx, 0, 122, w, h - 122, '#26141a');
+    pxRect(ctx, 0, 122, w, 4, '#5e0614');
+
+    const kissCycle = Math.min(1, t * 1.1);
+    const lean = Math.sin(kissCycle * Math.PI);
+    drawSkeletonPlayer(ctx, 182, 186, {
+      bob: 0,
+      kissLean: lean,
+      scale: 2.35
+    });
+    drawSkeletonAnimal(ctx, 238, 186, currentCutscene.animal || 'Skeleton Sheep', 4, t, 2.55);
+
+    for (let i = 0; i < 6; i++) {
+      const hx = 175 + i * 16 + Math.sin(t * 3 + i) * 4;
+      const hy = 112 - ((t * 24 + i * 14) % 52);
+      drawPixelHeart(ctx, hx, hy, 1.3, '#ff2a4b');
+    }
+  }
+}
+
+// --- 6. SCREEN ROUTING, HUD & AUDIO CONTROLS ---
+function showScreen(screenId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById(screenId);
+  if (target) target.classList.add('active');
+  syncAppViewportHeight();
+  updateHUD();
+  syncInlineAffirmInputs();
+}
+
+function getTownHorrorRank(aff) {
+  if (aff >= 20000) return 'Supreme Shadow Metropolis';
+  if (aff >= 12000) return 'Crimson Haunted Realm';
+  if (aff >= 6000) return 'Thriving Monster Village';
+  if (aff >= 2000) return 'Awakened Crypt Town';
+  if (aff >= 500) return 'Stirring Tombstones';
+  return 'Quiet Graveyard';
+}
+
+function updateHUD() {
+  const aff = state.townAffirmations;
+  const qCount = state.questsCompleted;
+  const rank = getTownHorrorRank(aff);
+  const rem = aff >= 20000 ? 0 : (500 - (aff % 500));
+
+  const subEl = document.getElementById('hud-town-subtitle');
+  const affEl = document.getElementById('hud-affirmations');
+  const qstEl = document.getElementById('hud-quests');
+  const upgEl = document.getElementById('hud-next-upgrade-top');
+  if (subEl) subEl.textContent = `Crypt Town #${state.townNumber} • ${rank}`;
+  if (affEl) affEl.textContent = `${aff.toLocaleString()} / 20,000`;
+  if (qstEl) qstEl.textContent = `${qCount} / 40`;
+  if (upgEl) {
+    upgEl.textContent = aff >= 20000 ? 'MAX HORROR REACHED!' : `NEXT HAUNT IN ${rem} AFFIRMATIONS`;
+  }
+
+  const satsLbl = document.getElementById('sats-btn-label');
+  if (satsLbl) {
+    satsLbl.textContent = state.satsLuckActive ? 'SATS LUCK: ON' : 'SATS TRANCE';
+  }
+  const mailDot = document.getElementById('mailbox-unread-dot');
+  if (mailDot) {
+    mailDot.style.display = state.unreadMail ? 'block' : 'none';
+  }
+
+  const rampBtn = document.getElementById('btn-rampage');
+  const rampLbl = document.getElementById('rampage-label');
+  if (rampBtn && rampLbl) {
+    if (rampageActive) {
+      rampBtn.classList.add('rampage-active');
+      rampLbl.textContent = 'RAMPAGE: ON';
+    } else {
+      rampBtn.classList.remove('rampage-active');
+      rampLbl.textContent = 'RAMPAGE: OFF';
+    }
+  }
+}
+
+const btnHertz = document.getElementById('btn-hertz');
+if (btnHertz) {
+  btnHertz.addEventListener('click', () => {
+    hzIndex = (hzIndex + 1) % HERTZ_OPTIONS.length;
+    const freq = HERTZ_OPTIONS[hzIndex];
+    SoundFX.setHertz(freq);
+    const hzLabel = document.getElementById('hz-label');
+    if (hzLabel) hzLabel.textContent = freq === 0 ? 'HZ: OFF' : `${freq} HZ`;
+    SoundFX.tap(hzIndex * 2);
+  });
+}
+
+const btnRampage = document.getElementById('btn-rampage');
+if (btnRampage) {
+  btnRampage.addEventListener('click', () => {
+    toggleRampage(!rampageActive);
+  });
+}
+
+function toggleRampage(enable) {
+  rampageActive = enable;
+  if (rampageInterval) {
+    clearTimeout(rampageInterval);
+    clearInterval(rampageInterval);
+    rampageInterval = null;
+  }
+  if ('speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch (e) {}
+  }
+
+  if (rampageActive) {
+    SoundFX.fanfare();
+    const speakLoop = () => {
+      if (!rampageActive) return;
+      if (!('speechSynthesis' in window)) {
+        openInfoModal('Subliminal Voice Unavailable', 'Your browser does not support text-to-speech playback.');
+        rampageActive = false;
+        updateHUD();
+        return;
+      }
+      const text = (state.affirmations.default || 'Everything always works out wonderfully for me!').trim();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.volume = 0.22; // Soft subliminal background volume
+      utterance.rate = 0.92;   // Calm, steady pacing
+      utterance.pitch = 0.85;  // Slightly deeper eerie/relaxing tone
+
+      utterance.onend = () => {
+        if (!rampageActive) return;
+        rampageInterval = setTimeout(speakLoop, 900);
+      };
+      utterance.onerror = () => {
+        if (!rampageActive) return;
+        rampageInterval = setTimeout(speakLoop, 1500);
+      };
+
+      try {
+        window.speechSynthesis.speak(utterance);
+      } catch (e) {}
+    };
+    speakLoop();
+  }
+  updateHUD();
+}
+
+// --- 7. TOWN HUB & AFFIRMATION SYNC ---
+function syncInlineAffirmInputs() {
+  const townInput = document.getElementById('town-inline-affirm');
+  if (townInput) townInput.value = state.affirmations.default;
+  const questAffirmEl = document.getElementById('quest-active-affirm-text');
+  if (questAffirmEl) {
+    questAffirmEl.textContent = state.affirmations.default || 'Everything always works out wonderfully for me!';
+  }
+}
+
+const townInlineAffirmEl = document.getElementById('town-inline-affirm');
+if (townInlineAffirmEl) {
+  townInlineAffirmEl.addEventListener('input', (e) => {
+    state.affirmations.default = e.target.value;
+    saveState(false);
+    syncInlineAffirmInputs();
+  });
+}
+
+function handleTownInlineTap() {
+  SoundFX.tap(state.townAffirmations);
+  incrementTownAffirmation(1);
+  const screenTown = document.getElementById('screen-town');
+  if (state.townAffirmations >= 20000 && screenTown && screenTown.classList.contains('active')) {
+    checkTownFinaleOrReturn();
+  }
+}
+
+const btnTownInlineTap = document.getElementById('btn-town-inline-tap');
+if (btnTownInlineTap) {
+  btnTownInlineTap.addEventListener('click', handleTownInlineTap);
+}
+
+let townAnimId = null;
+function enterTownHub() {
+  activeQuest = null;
+  clearMonsterTimer();
+  showScreen('screen-town');
+  const canvas = document.getElementById('canvas-town');
+  const ctx = canvas.getContext('2d');
+  if (townAnimId) cancelAnimationFrame(townAnimId);
+
+  function loop(now) {
+    if (!document.getElementById('screen-town').classList.contains('active')) return;
+    const t = now / 1000;
+    const p = Math.min(1, state.townAffirmations / 20000);
+    drawTownScene(ctx, canvas.width, canvas.height, p, t);
+    townAnimId = requestAnimationFrame(loop);
+  }
+  townAnimId = requestAnimationFrame(loop);
+}
+
+// --- 8. ALL 5 HORROR QUESTS ---
+let activeQuest = null;
+let questAnimId = null;
+let floatingParticles = [];
+
+const QUEST_META = {
+  1: { key: 'q1', title: 'Potions for SP' },
+  2: { key: 'q2', title: 'Money Catch' },
+  3: { key: 'q3', title: 'Grow Self' },
+  4: { key: 'q4', title: 'LOA Farm' },
+  5: { key: 'q5', title: 'Endless Dungeon' }
+};
+
+function openQuest(questId) {
+  SoundFX.tap(3);
+  const meta = QUEST_META[questId];
+  const affirmationText = state.affirmations.default || 'Everything always works out wonderfully for me!';
+
+  floatingParticles = [];
+  clearMonsterTimer();
+
+  activeQuest = {
+    id: questId,
+    affirmation: affirmationText,
+    taps: 0,
+    target: 500,
+    flashTimer: 0
+  };
+
+  const potionBox = document.getElementById('potion-dialogue-box');
+  const statusBox = document.getElementById('quest-status-box');
+  const progressWrap = document.getElementById('quest-progress-wrap');
+
+  if (questId === 1) {
+    // Potions are Red, White, Black, Grey, and Pink!
+    activeQuest.bottles = [
+      { name: '3P begone serum', color: '#d90429', shape: 'heart' },
+      { name: 'chosen potion', color: '#f8f9fa', shape: 'round' },
+      { name: 'love potion', color: '#141417', shape: 'diamond' },
+      { name: 'lucky in love elixir', color: '#6c757d', shape: 'crescent' },
+      { name: 'healthy relationship spray', color: '#ff758f', shape: 'teardrop' }
+    ];
+    activeQuest.bottleCelebrate = 0;
+    potionBox.style.display = 'flex';
+    statusBox.style.display = 'none';
+  } else {
+    potionBox.style.display = 'none';
+    statusBox.style.display = 'flex';
+    progressWrap.style.display = questId === 5 ? 'none' : 'block';
+  }
+
+  if (questId === 2) {
+    // Fish are skeletons or body parts in murky red water!
+    activeQuest.fishPool = [
+      { name: 'Skeletal Carp', kind: 'fish_skel', color: '#f2eadf' },
+      { name: 'Severed Hand', kind: 'hand', color: '#8a9a5b' },
+      { name: 'Floating Eyeball', kind: 'eyeball', color: '#ffffff' },
+      { name: 'Skull Bass', kind: 'skull_fish', color: '#d6c8b6' },
+      { name: 'Skeletal Eel', kind: 'eel_skel', color: '#f2eadf' },
+      { name: 'Ribcage Snapper', kind: 'rib_fish', color: '#e5d9c5' },
+      { name: 'Severed Foot', kind: 'foot', color: '#7a8a52' },
+      { name: 'Mummified Heart', kind: 'heart_organ', color: '#9e0b28' }
+    ];
+    activeQuest.caughtFish = [];
+    activeQuest.lastCatchBanner = 'Cast your line into the murky crimson lake!';
+    activeQuest.catchAnim = null;
+  } else if (questId === 3) {
+    // Flowers start off as roses and wilt as you water them with blood!
+    const rosePalette = [
+      { name: 'Crimson Rose', color: '#d90429' },
+      { name: 'Blood-Velvet Rose', color: '#9e0b28' },
+      { name: 'Scarlet Rose', color: '#ff2a4b' },
+      { name: 'Dark Maroon Rose', color: '#6b0823' },
+      { name: 'Gothic Pink Rose', color: '#c9184a' },
+      { name: 'Obsidian Rose', color: '#3b0d17' }
+    ];
+    activeQuest.patches = Array.from({ length: 9 }, () => {
+      const pick = rosePalette[Math.floor(Math.random() * rosePalette.length)];
+      return {
+        bloodWater: 0,
+        wilted: false,
+        roseColor: pick.color,
+        roseName: pick.name,
+        extraWilt: false,
+        fiveDeadRoses: false
+      };
+    });
+    activeQuest.waterDropAnim = 0;
+  } else if (questId === 4) {
+    // All barn animals are skeleton versions and slightly larger!
+    const animals = [
+      'Skeleton Chicken', 'Skeleton Rooster', 'Skeleton Sheep',
+      'Skeleton Goat', 'Skeleton Cow', 'Skeleton Pig',
+      'Skeleton Cat', 'Skeleton Dog'
+    ];
+    const rareAnimals = ['Skeletal Nightmare', 'Bone Wyrm'];
+    if (state.satsLuckActive && Math.random() < 0.10) {
+      state.satsLuckActive = false;
+      saveState(true);
+      updateHUD();
+      activeQuest.animal = rareAnimals[Math.floor(Math.random() * rareAnimals.length)];
+      activeQuest.isRareAnimal = true;
+      SoundFX.orbChime();
+    } else {
+      activeQuest.animal = animals[Math.floor(Math.random() * animals.length)];
+      activeQuest.isRareAnimal = false;
+    }
+    activeQuest.petTimer = 1.0;
+  } else if (questId === 5) {
+    activeQuest.torchFlicker = 0;
+    activeQuest.candleGlow = 0;
+    activeQuest.duckTimer = 0;
+    activeQuest.chestAnim = null;
+    activeQuest.portalAnim = null;
+    activeQuest.goddessTimer = 0;
+    activeQuest.swordSwing = 0;
+    activeQuest.eventMessage = 'You step into the cursed catacombs. Affirm to descend deeper!';
+    activeQuest.monster = null;
+  }
+
+  document.getElementById('quest-header-title').textContent = meta.title;
+  document.getElementById('quest-active-affirm-text').textContent = affirmationText;
+  document.getElementById('monster-alert-box').style.display = 'none';
+  const tapBtn = document.getElementById('btn-affirm-tap');
+  tapBtn.classList.remove('banish-mode');
+  tapBtn.innerHTML = 'AFFIRM<br>(+1)';
+
+  updateQuestUI();
+  showScreen('screen-quest');
+
+  const canvas = document.getElementById('canvas-quest');
+  const ctx = canvas.getContext('2d');
+  if (questAnimId) cancelAnimationFrame(questAnimId);
+  function loop(now) {
+    if (!activeQuest || !document.getElementById('screen-quest').classList.contains('active')) return;
+    renderQuestCanvas(ctx, canvas.width, canvas.height, now / 1000);
+    questAnimId = requestAnimationFrame(loop);
+  }
+  questAnimId = requestAnimationFrame(loop);
+}
+
+const btnReturnTown = document.getElementById('btn-return-town');
+if (btnReturnTown) {
+  btnReturnTown.addEventListener('click', () => {
+    SoundFX.tap(1);
+    saveState(true);
+    enterTownHub();
+  });
+}
+
+// --- 9. CORE AFFIRMATION TAP HANDLER ---
+function handleAffirmationTap() {
+  if (!activeQuest) return;
+  const q = activeQuest;
+
+  if (q.id === 5 && q.monster) {
+    q.monster.hp--;
+    q.flashTimer = 0.15;
+    q.swordSwing = 1.0;
+    SoundFX.banishHit();
+    spawnFloatingParticle(255, 112, 'SLASH!', '#ff2a4b');
+    incrementTownAffirmation(1);
+
+    if (q.monster.hp <= 0) {
+      const defeatedName = q.monster.name;
+      clearMonsterTimer();
+      q.monster = null;
+      state.dungeon.monstersBanished++;
+      document.getElementById('monster-alert-box').style.display = 'none';
+      const tapBtn = document.getElementById('btn-affirm-tap');
+      tapBtn.classList.remove('banish-mode');
+      tapBtn.innerHTML = 'AFFIRM<br>(+1)';
+      q.eventMessage = `Cryptid "${defeatedName}" vanished into dark mist! Your assumption prevailed!`;
+      SoundFX.chest();
+      for (let i = 0; i < 12; i++) {
+        spawnFloatingParticle(250 + (Math.random() - 0.5) * 40, 120, '*', '#9ef01a');
+      }
+    }
+    updateQuestUI();
+    return;
+  }
+
+  q.taps++;
+  q.flashTimer = 0.14;
+  incrementTownAffirmation(1);
+
+  if (q.id === 1) {
+    SoundFX.tap(q.taps);
+    const bottleIdx = Math.min(4, Math.floor((q.taps - 1) / 100));
+    const bx = 74 + bottleIdx * 68;
+    spawnFloatingParticle(bx, 110, '+', q.bottles[bottleIdx].color === '#141417' ? '#ff2a4b' : q.bottles[bottleIdx].color);
+
+    if (q.taps % 100 === 0) {
+      const doneIdx = Math.floor(q.taps / 100) - 1;
+      if (state.satsLuckActive && Math.random() < 0.05 && q.bottles[doneIdx]) {
+        state.satsLuckActive = false;
+        saveState(true);
+        updateHUD();
+        q.bottles[doneIdx].name = 'God of Reality potion';
+        q.bottles[doneIdx].color = '#ffffff';
+        q.bottles[doneIdx].isGodPotion = true;
+        SoundFX.orbChime();
+      }
+      q.bottleCelebrate = 1.2;
+      SoundFX.bottleDone();
+      for (let i = 0; i < 14; i++) {
+        spawnFloatingParticle(bx + (Math.random() - 0.5) * 30, 115, '*', '#ff2a4b');
+      }
+    }
+
+    if (q.taps >= 500) {
+      recordQuestMilestone(1);
+      completeStandardQuest('q1_potions', [
+        { speaker: 'Skeleton', text: 'All five cursed elixirs are brimming with dark certainty!' },
+        { speaker: 'Crypt Residents', text: 'The crypt cottage has awakened! Our shadows grow stronger!' },
+        { speaker: 'Headless Horseman Clara', text: 'Splendid! LOA Valley grows eerier with every assumption!' }
+      ]);
+      return;
+    }
+  } else if (q.id === 2) {
+    SoundFX.tap(q.taps);
+    spawnFloatingParticle(255, 138, '.', '#ff2a4b');
+
+    if (q.taps % 50 === 0) {
+      let fish;
+      if (state.satsLuckActive && Math.random() < 0.05) {
+        state.satsLuckActive = false;
+        saveState(true);
+        updateHUD();
+        fish = { name: 'God of Reality', kind: 'god_skull', color: '#ffffff', isGodFish: true };
+        SoundFX.orbChime();
+      } else {
+        fish = q.fishPool[Math.floor(Math.random() * q.fishPool.length)];
+      }
+      q.caughtFish.push(fish);
+      q.lastCatchBanner = `Reeled in ${fish.name}! (${q.caughtFish.length}/10)`;
+      q.catchAnim = { fish, progress: 0 };
+      SoundFX.splash();
+      for (let i = 0; i < 12; i++) {
+        spawnFloatingParticle(255 + (Math.random() - 0.5) * 36, 130, '!', '#ff2a4b');
+      }
+    }
+
+    if (q.taps >= 500) {
+      recordQuestMilestone(2);
+      completeStandardQuest('q2_fishwave', [
+        { speaker: 'Skeleton', text: 'Whoa!! A tidal wave of crimson water and fish bones!!' },
+        { speaker: 'Headless Horseman Clara', text: 'Dark abundance sweeps you off your skeletal feet — and a new monster moved into town!' }
+      ]);
+      return;
+    }
+  } else if (q.id === 3) {
+    SoundFX.water();
+    q.waterDropAnim = 0.4;
+    if (q.taps <= 495) {
+      const patchIdx = Math.min(8, Math.floor((q.taps - 1) / 55));
+      const patch = q.patches[patchIdx];
+      patch.bloodWater++;
+      const col = patchIdx % 3;
+      const row = Math.floor(patchIdx / 3);
+      spawnFloatingParticle(140 + col * 92, 62 + row * 52, '.', '#d90429');
+
+      if (q.taps % 55 === 0 && !patch.wilted) {
+        patch.wilted = true;
+        if (state.satsLuckActive && Math.random() < 0.05) {
+          state.satsLuckActive = false;
+          saveState(true);
+          updateHUD();
+          patch.fiveDeadRoses = true;
+          SoundFX.orbChime();
+        } else {
+          SoundFX.bottleDone();
+        }
+        spawnFloatingParticle(140 + col * 92, 54 + row * 52, '*', '#800f2f');
+      }
+    } else {
+      const candidates = q.patches.filter(pt => !pt.extraWilt);
+      if (candidates.length > 0) {
+        const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+        chosen.extraWilt = true;
+        const idx = q.patches.indexOf(chosen);
+        const col = idx % 3;
+        const row = Math.floor(idx / 3);
+        SoundFX.bottleDone();
+        spawnFloatingParticle(140 + col * 92, 50 + row * 52, '*', '#5e0614');
+      }
+    }
+
+    if (q.taps >= 500) {
+      recordQuestMilestone(3);
+      completeStandardQuest('q3_rosegift', [
+        { speaker: 'Vampire Resident', text: 'Your blood-watered wilted rose garden is hauntingly magnificent!' },
+        { speaker: 'Skeleton', text: 'Thank you! Dark beauty and shadow power follow wherever I walk.' }
+      ]);
+      return;
+    }
+  } else if (q.id === 4) {
+    SoundFX.pet();
+    q.petTimer = 1.0;
+    spawnFloatingParticle(238 + (Math.random() - 0.5) * 35, 92, 'PIXEL_HEART', '#ffd43b');
+
+    if (q.taps % 100 === 0 && q.taps < 500) {
+      SoundFX.bottleDone();
+      for (let i = 0; i < 10; i++) {
+        spawnFloatingParticle(238 + (Math.random() - 0.5) * 50, 86, 'PIXEL_HEART', '#ff2a4b');
+      }
+    }
+
+    if (q.taps >= 500) {
+      const kissedAnimal = q.animal;
+      recordQuestMilestone(4);
+      if (rampageActive) toggleRampage(false);
+      SoundFX.fanfare();
+      saveState(true);
+      playCutscene({
+        type: 'q4_animal_kiss',
+        animal: kissedAnimal,
+        steps: [
+          {
+            speaker: 'Skeleton',
+            text: `Clack-mwah! You are so cherished, bony ${kissedAnimal}!`
+          },
+          {
+            speaker: 'Headless Horseman Clara',
+            text: 'Unshakable dark self-concept! More creatures of the night have arrived in LOA Valley!'
+          }
+        ],
+        finishLabel: 'Back to Town',
+        onComplete: () => checkTownFinaleOrReturn()
+      });
+      return;
+    }
+  } else if (q.id === 5) {
+    state.dungeon.steps++;
+    q.torchFlicker = 0.25;
+    if (q.candleGlow > 0) q.candleGlow = Math.max(0, q.candleGlow - 0.08);
+    if (q.duckTimer > 0) q.duckTimer = Math.max(0, q.duckTimer - 0.2);
+    if (q.goddessTimer > 0) q.goddessTimer = Math.max(0, q.goddessTimer - 0.25);
+
+    if (state.townAffirmations >= 20000) {
+      checkTownFinaleOrReturn();
+      return;
+    }
+
+    // Scary SATS Rare Event in Dungeon (with the same message!)
+    if (state.satsLuckActive && Math.random() < 0.05) {
+      state.satsLuckActive = false;
+      saveState(true);
+      updateHUD();
+      SoundFX.orbChime();
+      q.goddessTimer = 3.5;
+      q.eventMessage = 'DARK SERAPH OF THE ABYSS: "I have blessed you with all you desires. You\'re the God of Reality now."';
+      for (let i = 0; i < 18; i++) {
+        spawnFloatingParticle(255 + (Math.random() - 0.5) * 60, 110, '*', '#ff2a4b');
+      }
+      updateQuestUI();
+      return;
+    }
+
+    const roll = Math.random() * 100;
+    if (roll < 25) {
+      SoundFX.step();
+      q.eventMessage = `Step #${state.dungeon.steps}: Cold catacomb corridor... Your bones rattle with certainty.`;
+    } else if (roll < 50) {
+      SoundFX.chest();
+      state.dungeon.chestsOpened++;
+      q.chestAnim = { timer: 1.8 };
+      const sayings = [
+        "MIMIC CHEST! You've won in life! Please take this treasure and keep living in the end.",
+        "CREEPY MIMIC! 'Assume the feeling of the wish fulfilled — creation is finished!'",
+        "TOOTHY MIMIC! 'You have already won in life. Walk boldly in your end!'",
+        "HUNGRY MIMIC! 'Nothing can stop an assumption persisted in. Keep living in the end!'"
+      ];
+      q.eventMessage = sayings[Math.floor(Math.random() * sayings.length)];
+      for (let i = 0; i < 12; i++) {
+        spawnFloatingParticle(255 + (Math.random() - 0.5) * 40, 125, '!', '#ff2a4b');
+      }
+    } else if (roll < 75) {
+      // Giant Cryptids Randomly Generated!
+      const cryptidTypes = [
+        { name: 'MOTHMAN', variant: 'mothman' },
+        { name: 'WENDIGO', variant: 'wendigo' },
+        { name: 'JERSEY DEVIL', variant: 'devil' },
+        { name: 'CHUPACABRA', variant: 'chupacabra' },
+        { name: 'NIGHTCRAWLER', variant: 'crawler' }
+      ];
+      const pick = cryptidTypes[Math.floor(Math.random() * cryptidTypes.length)];
+      startDungeonMonster(pick);
+    } else if (roll < 80) {
+      SoundFX.duck();
+      q.duckTimer = 2.5;
+      q.eventMessage = `QUACK!! A demonic red-eyed pixel duck waddled out of the shadows!`;
+      spawnFloatingParticle(250, 125, 'QUACK', '#ff2a4b');
+    } else if (roll < 85) {
+      SoundFX.candle();
+      state.dungeon.candlesLit++;
+      q.candleGlow = 1.0;
+      q.eventMessage = `A black ritual candle ignited! Crimson flames illuminate the crypt.`;
+      for (let i = 0; i < 8; i++) {
+        spawnFloatingParticle(210 + (Math.random() - 0.5) * 80, 110, '*', '#ff2a4b');
+      }
+    } else if (roll < 90) {
+      SoundFX.teleport();
+      saveState(true);
+      if (rampageActive) toggleRampage(false);
+      q.portalAnim = { timer: 1.35 };
+      q.eventMessage = 'A blood-red rift tore open beneath your boots — warping back to LOA Valley!';
+      setTimeout(() => {
+        if (!activeQuest || activeQuest.id !== 5) return;
+        enterTownHub();
+      }, 1250);
+    } else {
+      SoundFX.step();
+      q.eventMessage = `Step #${state.dungeon.steps}: Eerie whispers echo through the tomb. You remain unmoved.`;
+    }
+  }
+
+  updateQuestUI();
+}
+
+function makeRandomMonsterVillager() {
+  const kind = MONSTER_TYPES[Math.floor(Math.random() * MONSTER_TYPES.length)];
+  const outfit = MONSTER_OUTFITS[Math.floor(Math.random() * MONSTER_OUTFITS.length)];
+  const baseX = 72 + Math.floor(Math.random() * 276);
+  const baseY = 152 + Math.floor(Math.random() * 24);
+  return { kind, outfit, baseX, baseY, seed: Math.random() * 6.28 };
+}
+
+function triggerTownEscalation(sourceQuestId = 0) {
+  state.questsCompleted = Math.min(40, state.questsCompleted + 1);
+  if (sourceQuestId === 1) state.questCompletions.q1++;
+  else if (sourceQuestId === 2) {
+    state.questCompletions.q2++;
+    if (state.townExtras.townsfolkList.length < 10) state.townExtras.townsfolkList.push(makeRandomMonsterVillager());
+  } else if (sourceQuestId === 3) state.questCompletions.q3++;
+  else if (sourceQuestId === 4) {
+    state.questCompletions.q4++;
+    if (state.townExtras.townsfolkList.length < 10) state.townExtras.townsfolkList.push(makeRandomMonsterVillager());
+  } else if (sourceQuestId === 5) state.questCompletions.q5++;
+  else {
+    if (state.questCompletions.q1 === 0) state.questCompletions.q1++;
+    else if (state.questCompletions.q3 === 0) state.questCompletions.q3++;
+    else if (state.questCompletions.q5 === 0) state.questCompletions.q5++;
+  }
+
+  const allSkelAnimals = [
+    'Skeleton Chicken', 'Skeleton Rooster', 'Skeleton Sheep',
+    'Skeleton Goat', 'Skeleton Cow', 'Skeleton Pig',
+    'Skeleton Cat', 'Skeleton Dog'
+  ];
+  const skyModes = ['dusk', 'storm', 'bloodmoon', 'eclipse'];
+  const pool = ['townsfolk', 'animal', 'flowers', 'fountain', 'sky'];
+  for (let k = 0; k < 2; k++) {
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    if (pick === 'townsfolk') {
+      if (state.townExtras.townsfolkList.length < 10) {
+        state.townExtras.townsfolkList.push(makeRandomMonsterVillager());
+      }
+    } else if (pick === 'animal') {
+      const randAnim = allSkelAnimals[Math.floor(Math.random() * allSkelAnimals.length)];
+      if (state.townExtras.animals.length < 6) {
+        state.townExtras.animals.push(randAnim);
+      }
+    } else if (pick === 'flowers') {
+      state.townExtras.flowerCount = Math.min(40, state.townExtras.flowerCount + 8);
+    } else if (pick === 'fountain') {
+      state.townExtras.hasBloodFountain = true;
+    } else if (pick === 'sky') {
+      state.townExtras.skyTheme = skyModes[Math.floor(Math.random() * skyModes.length)];
+    }
+  }
+  state.unreadMail = true;
+  saveState(true);
+}
+
+function recordQuestMilestone(questId) {
+  triggerTownEscalation(questId);
+}
+
+function incrementTownAffirmation(amount) {
+  const prevMilestone = Math.floor(state.townAffirmations / 500);
+  state.townAffirmations = Math.min(20000, state.townAffirmations + amount);
+  const newMilestone = Math.floor(state.townAffirmations / 500);
+  if (newMilestone > prevMilestone) {
+    triggerTownEscalation(activeQuest ? activeQuest.id : 0);
+  }
+  if (state.townAffirmations % 25 === 0) {
+    saveState(true);
+  } else {
+    saveState(false);
+  }
+  updateHUD();
+}
+
+function completeStandardQuest(cutsceneType, steps) {
+  if (rampageActive) toggleRampage(false);
+  SoundFX.fanfare();
+  saveState(true);
+  playCutscene({
+    type: cutsceneType,
+    steps,
+    finishLabel: 'Back to Town',
+    onComplete: () => checkTownFinaleOrReturn()
+  });
+}
+
+function checkTownFinaleOrReturn() {
+  if (state.townAffirmations >= 20000) {
+    if (rampageActive) toggleRampage(false);
+    SoundFX.fanfare();
+    playCutscene({
+      type: 'town_finale',
+      steps: [
+        {
+          speaker: 'Headless Horseman Clara',
+          text: 'Look around LOA Valley! Every crypt, pumpkin-head, vampire, and skeleton is thriving in supreme shadow majesty!'
+        },
+        {
+          speaker: 'Headless Horseman Clara',
+          text: 'You helped everybody manifest their dreams. Now ride onward to the next haunted valley!'
+        }
+      ],
+      finishLabel: 'Board the Hearse Wagon',
+      onComplete: () => {
+        playCutscene({
+          type: 'wagon_travel',
+          steps: [
+            {
+              speaker: 'Skeleton',
+              text: `Onward to Crypt Town #${state.townNumber + 1}! Another shadowy valley awaits.`
+            }
+          ],
+          finishLabel: 'Arrive at Next Town',
+          onComplete: () => {
+            state.townNumber++;
+            state.townAffirmations = 0;
+            state.questsCompleted = 0;
+            state.questCompletions = { q1: 0, q2: 0, q3: 0, q4: 0, q5: 0 };
+            state.townExtras = { townsfolkList: [], animals: [], flowerCount: 0, hasBloodFountain: false, skyTheme: 'dusk' };
+            saveState(true);
+            enterTownHub();
+          }
+        });
+      }
+    });
+  } else {
+    enterTownHub();
+  }
+}
+
+// --- 10. DUNGEON GIANT CRYPTID 30-SECOND BATTLE ---
+let monsterInterval = null;
+
+function startDungeonMonster(cryptidObj) {
+  SoundFX.monsterAlert();
+  const q = activeQuest;
+  q.monster = {
+    name: cryptidObj.name,
+    variant: cryptidObj.variant,
+    hp: 25,
+    maxHp: 25,
+    timeLeft: 30.0
+  };
+  q.eventMessage = `GIANT CRYPTID "${cryptidObj.name}" emerged from the abyss! Spam affirm for 30s to banish it!`;
+
+  const alertBox = document.getElementById('monster-alert-box');
+  alertBox.style.display = 'block';
+  document.getElementById('monster-name-label').textContent = `CRYPTID: ${cryptidObj.name} APPEARED!`;
+  const tapBtn = document.getElementById('btn-affirm-tap');
+  tapBtn.classList.add('banish-mode');
+  tapBtn.innerHTML = `BANISH<br>${cryptidObj.name}!`;
+
+  clearMonsterTimer();
+  monsterInterval = setInterval(() => {
+    if (!activeQuest || !activeQuest.monster) {
+      clearMonsterTimer();
+      return;
+    }
+    activeQuest.monster.timeLeft = Math.max(0, activeQuest.monster.timeLeft - 0.1);
+    updateMonsterUI();
+
+    if (activeQuest.monster.timeLeft <= 0) {
+      const mName = activeQuest.monster.name;
+      clearMonsterTimer();
+      activeQuest.monster = null;
+      alertBox.style.display = 'none';
+      tapBtn.classList.remove('banish-mode');
+      tapBtn.innerHTML = 'AFFIRM<br>(+1)';
+      activeQuest.eventMessage = `Cryptid "${mName}" slunk back into the shadows. Keep affirming!`;
+      updateQuestUI();
+    }
+  }, 100);
+}
+
+function clearMonsterTimer() {
+  if (monsterInterval) {
+    clearInterval(monsterInterval);
+    monsterInterval = null;
+  }
+}
+
+function updateMonsterUI() {
+  if (!activeQuest || !activeQuest.monster) return;
+  const m = activeQuest.monster;
+  document.getElementById('monster-timer-label').textContent = `${m.timeLeft.toFixed(1)}s`;
+  const pct = (m.hp / m.maxHp) * 100;
+  document.getElementById('monster-hp-fill').style.width = `${pct}%`;
+  const done = m.maxHp - m.hp;
+  document.getElementById('monster-hp-label').textContent = `BANISH PROGRESS: ${done} / ${m.maxHp}`;
+}
+
+// --- 11. UPDATE QUEST UI ---
+function updateQuestUI() {
+  const q = activeQuest;
+  if (!q) return;
+
+  if (q.id === 5) {
+    document.getElementById('quest-dialogue-speaker').textContent = 'Catacomb Log';
+    document.getElementById('quest-substatus').textContent = q.eventMessage;
+    document.getElementById('quest-extra-info').textContent =
+      `Steps: ${state.dungeon.steps} • Mimics: ${state.dungeon.chestsOpened} • Candles: ${state.dungeon.candlesLit} • Banished: ${state.dungeon.monstersBanished}`;
+    if (q.monster) updateMonsterUI();
+    return;
+  }
+
+  const pct = Math.min(100, (q.taps / q.target) * 100);
+  document.getElementById('quest-progress-fill').style.width = `${pct}%`;
+  document.getElementById('quest-progress-label').textContent = `${q.taps} / ${q.target} AFFIRMATIONS`;
+
+  if (q.id === 1) {
+    const pText = document.getElementById('potion-progress-text');
+    if (pText) pText.textContent = `${q.taps} / 500`;
+    const container = document.getElementById('potion-names-container');
+    const filledCount = Math.floor(q.taps / 100);
+    container.innerHTML = '';
+    q.bottles.forEach((b, idx) => {
+      const isDone = idx < filledCount || q.taps === 500;
+      const isCurrent = idx === filledCount && q.taps < 500;
+      const fillVal = isDone ? 100 : (isCurrent ? (q.taps % 100) : 0);
+
+      const pill = document.createElement('div');
+      pill.className = 'potion-slot-pill' +
+        (isDone ? ' done-bottle' : (isCurrent ? ' active-bottle' : ''));
+
+      const dot = document.createElement('span');
+      dot.style.display = 'inline-block';
+      dot.style.width = '12px';
+      dot.style.height = '12px';
+      dot.style.background = b.color;
+      dot.style.border = '2px solid #050102';
+      dot.style.borderRadius = '2px';
+      dot.style.flexShrink = '0';
+
+      const label = document.createElement('span');
+      label.textContent = `${idx + 1}. ${b.name} (${fillVal}/100)`;
+
+      pill.appendChild(dot);
+      pill.appendChild(label);
+      container.appendChild(pill);
+    });
+  } else if (q.id === 2) {
+    const nextFish = 50 - (q.taps % 50);
+    document.getElementById('quest-dialogue-speaker').textContent = 'Crimson Angler Log';
+    document.getElementById('quest-substatus').textContent =
+      `Next horror catch in ${nextFish} affirmations (${q.caughtFish.length} / 10 Caught)`;
+    document.getElementById('quest-extra-info').textContent = q.lastCatchBanner;
+  } else if (q.id === 3) {
+    document.getElementById('quest-dialogue-speaker').textContent = 'Blood Garden Log';
+    if (q.taps < 495) {
+      const pIdx = Math.floor(q.taps / 55);
+      const pWater = q.taps % 55;
+      document.getElementById('quest-substatus').textContent =
+        `Watering Rose #${pIdx + 1}/9 with Blood (${pWater}/55 taps)`;
+      document.getElementById('quest-extra-info').textContent =
+        `Roses Wilted: ${pIdx} / 9`;
+    } else {
+      document.getElementById('quest-substatus').textContent =
+        `All 9 roses wilted! Final ${500 - q.taps} taps wither them completely!`;
+      document.getElementById('quest-extra-info').textContent =
+        `Deep Wither: ${q.taps - 495} / 5`;
+    }
+  } else if (q.id === 4) {
+    const stage = Math.floor(q.taps / 100);
+    const moods = [
+      'Rattling & Curious',
+      'Happy & Tail-Clacking',
+      'Joyful & Bone-Bouncing',
+      'Ecstatic & Glowing',
+      'Pure Undead Devotion',
+      'KISSED WITH DARK LOVE!'
+    ];
+    document.getElementById('quest-dialogue-speaker').textContent = q.isRareAnimal ? 'Rare Undead Beast!' : 'Skeleton Companion';
+    document.getElementById('quest-substatus').textContent =
+      `Petting your ${q.animal} — Mood: ${moods[Math.min(5, stage)]}`;
+    document.getElementById('quest-extra-info').textContent =
+      q.taps >= 500 ? 'Quest Complete!' : `${500 - q.taps} affirmations until the final kiss!`;
+  }
+}
+
+// --- 12. HORROR QUEST CANVAS VISUALIZERS ---
+function spawnFloatingParticle(x, y, symbol, color) {
+  floatingParticles.push({
+    x,
+    y,
+    vy: -26 - Math.random() * 14,
+    vx: (Math.random() - 0.5) * 16,
+    life: 1.0,
+    symbol,
+    color
+  });
+}
+
+function updateAndDrawParticles(ctx, dt) {
+  ctx.textAlign = 'center';
+  for (let i = floatingParticles.length - 1; i >= 0; i--) {
+    const p = floatingParticles[i];
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.life -= dt * 1.1;
+    if (p.life <= 0) {
+      floatingParticles.splice(i, 1);
+      continue;
+    }
+    ctx.globalAlpha = Math.max(0, p.life);
+    if (p.symbol === 'PIXEL_HEART') {
+      drawPixelHeart(ctx, p.x, p.y, 1.35, p.color);
+    } else {
+      ctx.font = 'bold 10px "Press Start 2P", monospace';
+      ctx.fillStyle = p.color;
+      ctx.fillText(p.symbol, Math.round(p.x), Math.round(p.y));
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+
+// Helper: Draw Fish Skeleton or Severed Body Part
+function drawHorrorCatchSprite(ctx, catchItem, x, y, scale = 1) {
+  ctx.save();
+  ctx.translate(Math.round(x), Math.round(y));
+  ctx.scale(scale, scale);
+
+  if (catchItem.kind === 'hand') {
+    // Severed Zombie Hand
+    pxBevel(ctx, -4, -3, 8, 7, '#6a994e', 20, -30);
+    pxRect(ctx, -6, -8, 2, 5, '#6a994e');
+    pxRect(ctx, -3, -9, 2, 6, '#6a994e');
+    pxRect(ctx, 0, -9, 2, 6, '#6a994e');
+    pxRect(ctx, 3, -7, 2, 4, '#6a994e');
+    pxRect(ctx, -2, 4, 4, 3, '#d90429');
+    pxRect(ctx, -1, 5, 2, 2, '#f2eadf');
+  } else if (catchItem.kind === 'eyeball') {
+    // Floating Bloodshot Eyeball
+    pxBevel(ctx, -6, -6, 12, 12, '#ffffff', 20, -25);
+    pxRect(ctx, -3, -3, 6, 6, '#d90429');
+    pxRect(ctx, -1, -1, 3, 3, '#050102');
+    pxRect(ctx, 5, -2, 5, 2, '#d90429');
+  } else if (catchItem.kind === 'foot') {
+    // Severed Foot
+    pxBevel(ctx, -3, -7, 6, 9, '#6a994e', 20, -30);
+    pxBevel(ctx, -7, 0, 10, 5, '#6a994e', 20, -30);
+    pxRect(ctx, -2, -9, 4, 2, '#d90429');
+  } else if (catchItem.kind === 'heart_organ') {
+    // Mummified / Beating Heart
+    pxBevel(ctx, -5, -5, 10, 10, '#9e0b28', 25, -35);
+    pxRect(ctx, -3, -8, 2, 3, '#d90429');
+    pxRect(ctx, 1, -7, 2, 2, '#5e0614');
+  } else {
+    // Fish Skeleton / Skull Fish
+    const col = catchItem.isGodFish ? '#ffffff' : '#f2eadf';
+    pxBevel(ctx, -10, -5, 7, 10, col, 20, -30);
+    pxRect(ctx, -8, -2, 2, 2, '#12060a');
+    if (catchItem.isGodFish) pxRect(ctx, -8, -2, 1, 1, '#ff2a4b');
+    pxRect(ctx, -3, -1, 12, 2, col);
+    pxRect(ctx, -1, -5, 2, 10, col);
+    pxRect(ctx, 3, -5, 2, 10, col);
+    pxRect(ctx, 7, -4, 2, 8, col);
+    pxRect(ctx, 9, -6, 4, 12, '#d6c8b6');
+  }
+
+  ctx.restore();
+}
+
+let lastFrameTime = performance.now();
+function renderQuestCanvas(ctx, w, h, t) {
+  const dt = Math.min(0.05, (performance.now() - lastFrameTime) / 1000);
+  lastFrameTime = performance.now();
+  const q = activeQuest;
+  if (!q) return;
+
+  if (q.flashTimer > 0) q.flashTimer = Math.max(0, q.flashTimer - dt);
+  if (q.bottleCelebrate > 0) q.bottleCelebrate = Math.max(0, q.bottleCelebrate - dt);
+  if (q.waterDropAnim > 0) q.waterDropAnim = Math.max(0, q.waterDropAnim - dt);
+  if (q.petTimer > 0) q.petTimer = Math.max(0, q.petTimer - dt);
+  if (q.torchFlicker > 0) q.torchFlicker = Math.max(0, q.torchFlicker - dt);
+  if (q.duckTimer > 0) q.duckTimer = Math.max(0, q.duckTimer - dt);
+  if (q.goddessTimer > 0) q.goddessTimer = Math.max(0, q.goddessTimer - dt);
+  if (q.swordSwing > 0) q.swordSwing = Math.max(0, q.swordSwing - dt * 4.5);
+  if (q.chestAnim) {
+    q.chestAnim.timer -= dt;
+    if (q.chestAnim.timer <= 0) q.chestAnim = null;
+  }
+  if (q.portalAnim) {
+    q.portalAnim.timer -= dt;
+    if (q.portalAnim.timer <= 0) q.portalAnim = null;
+  }
+  if (q.catchAnim) {
+    q.catchAnim.progress += dt * 1.15;
+    if (q.catchAnim.progress >= 1.0) q.catchAnim = null;
+  }
+
+  ctx.clearRect(0, 0, w, h);
+
+  if (q.id === 1) {
+    // Gothic Alchemist Crypt
+    pxRect(ctx, 0, 0, w, h, '#1a080e');
+    for (let y = 0; y < h; y += 24) {
+      pxRect(ctx, 0, y, w, 2, '#0a0305');
+      pxRect(ctx, 0, y + 2, w, 1, '#2e101a');
+    }
+    pxBevel(ctx, 0, 154, w, 61, '#362c30', 18, -30);
+
+    drawSkeletonPlayer(ctx, 210, 154, {
+      bob: q.flashTimer > 0 ? -3 : Math.sin(t * 3) * 1,
+      scale: 1.15
+    });
+
+    q.bottles.forEach((b, idx) => {
+      const bx = 74 + idx * 68;
+      const by = 136;
+      const filledCount = Math.floor(q.taps / 100);
+      let fillRatio = 0;
+      if (idx < filledCount) fillRatio = 1;
+      else if (idx === filledCount) fillRatio = (q.taps % 100) / 100;
+
+      const isDone = fillRatio >= 1;
+      const bounceY = isDone ? Math.sin(t * 6 + idx) * 2 : 0;
+      const liquidLight = b.color === '#141417' ? '#3d3d45' : adjustHex(b.color, 28);
+
+      ctx.save();
+      ctx.translate(bx, by + bounceY);
+
+      pxBevel(ctx, -4, -38, 8, 5, '#6e5c4f', 20, -25);
+      pxBevel(ctx, -5, -33, 10, 7, 'rgba(200, 185, 195, 0.35)', 15, -20);
+
+      const bodyH = 26;
+      const fillH = Math.round(bodyH * fillRatio);
+
+      if (b.shape === 'heart') {
+        pxRect(ctx, -14, -24, 12, 12, 'rgba(200, 185, 195, 0.25)');
+        pxRect(ctx, 2, -24, 12, 12, 'rgba(200, 185, 195, 0.25)');
+        pxRect(ctx, -16, -18, 32, 11, 'rgba(200, 185, 195, 0.25)');
+        pxRect(ctx, -10, -7, 20, 7, 'rgba(200, 185, 195, 0.25)');
+        if (fillH > 0) {
+          pxRect(ctx, -13, -fillH, 26, fillH, b.color);
+          pxRect(ctx, -13, -fillH, 26, 2, liquidLight);
+        }
+      } else if (b.shape === 'round') {
+        pxRect(ctx, -15, -25, 30, 25, 'rgba(200, 185, 195, 0.25)');
+        if (fillH > 0) {
+          pxRect(ctx, -13, -fillH, 26, fillH, b.color);
+          pxRect(ctx, -13, -fillH, 26, 2, liquidLight);
+        }
+      } else if (b.shape === 'diamond') {
+        pxRect(ctx, -8, -26, 16, 6, 'rgba(200, 185, 195, 0.25)');
+        pxRect(ctx, -16, -20, 32, 13, 'rgba(200, 185, 195, 0.25)');
+        pxRect(ctx, -8, -7, 16, 7, 'rgba(200, 185, 195, 0.25)');
+        if (fillH > 0) {
+          pxRect(ctx, -14, -fillH, 28, fillH, b.color);
+          pxRect(ctx, -14, -fillH, 28, 2, liquidLight);
+        }
+      } else if (b.shape === 'crescent') {
+        pxRect(ctx, -11, -26, 22, 26, 'rgba(200, 185, 195, 0.25)');
+        if (fillH > 0) {
+          pxRect(ctx, -9, -fillH, 18, fillH, b.color);
+          pxRect(ctx, -9, -fillH, 18, 2, liquidLight);
+        }
+      } else {
+        pxRect(ctx, -7, -26, 14, 8, 'rgba(200, 185, 195, 0.25)');
+        pxRect(ctx, -15, -18, 30, 18, 'rgba(200, 185, 195, 0.25)');
+        if (fillH > 0) {
+          pxRect(ctx, -13, -fillH, 26, fillH, b.color);
+          pxRect(ctx, -13, -fillH, 26, 2, liquidLight);
+        }
+      }
+
+      pxRect(ctx, -10, -21, 2, 12, 'rgba(255,255,255,0.4)');
+      if (isDone) drawPixelHeart(ctx, 0, -45, 0.95, '#ff2a4b');
+      ctx.restore();
+    });
+  } else if (q.id === 2) {
+    // Murky Red Water Fishing!
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, 92);
+    skyGrad.addColorStop(0, '#0d0409');
+    skyGrad.addColorStop(1, '#3b0918');
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, w, 92);
+
+    // Dead trees on shore
+    for (let tx = 14; tx < w; tx += 42) {
+      pxRect(ctx, tx, 64, 5, 28, '#1a0b10');
+      pxRect(ctx, tx - 5, 70, 6, 2, '#1a0b10');
+      pxRect(ctx, tx + 4, 67, 6, 2, '#1a0b10');
+    }
+
+    // Murky Red Water
+    pxRect(ctx, 0, 92, w, h - 92, '#5e0614');
+    pxRect(ctx, 0, 92, w, 18, '#7a091c');
+    for (let wy = 104; wy < h; wy += 16) {
+      const waveOff = Math.sin(t * 3 + wy) * 9;
+      pxRect(ctx, 42 + waveOff, wy, 28, 2, '#b3122c');
+      pxRect(ctx, 230 - waveOff, wy + 5, 34, 2, '#3b030c');
+    }
+
+    // Rotting Wooden Pier
+    pxBevel(ctx, 0, 124, 172, 14, '#36241f', 15, -30);
+    for (let px = 16; px <= 152; px += 34) {
+      pxBevel(ctx, px, 138, 8, 52, '#211411', 12, -25);
+    }
+
+    const catchJerk = q.catchAnim ? -8 : (q.flashTimer > 0 ? -3 : 0);
+    drawSkeletonPlayer(ctx, 148, 124, {
+      bob: catchJerk * 0.35,
+      scale: 1.15
+    });
+
+    ctx.strokeStyle = '#6e5c4f';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(156, 108);
+    ctx.lineTo(198, 76 + catchJerk);
+    ctx.stroke();
+
+    const bobberY = 140 + Math.sin(t * 5) * 2;
+    if (!q.catchAnim) {
+      ctx.strokeStyle = '#f2eadf';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(198, 76 + catchJerk);
+      ctx.lineTo(255, bobberY);
+      ctx.stroke();
+
+      pxRect(ctx, 252, bobberY - 3, 6, 3, '#f2eadf');
+      pxRect(ctx, 252, bobberY, 6, 3, '#12060a');
+    } else {
+      const prog = q.catchAnim.progress;
+      const startX = 255;
+      const startY = 140;
+      const endX = 165;
+      const endY = 104;
+      const curX = startX + (endX - startX) * prog;
+      const arcLift = Math.sin(prog * Math.PI) * 68;
+      const curY = startY + (endY - startY) * prog - arcLift;
+
+      ctx.strokeStyle = '#f2eadf';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(198, 76 + catchJerk);
+      ctx.lineTo(curX, curY);
+      ctx.stroke();
+
+      if (prog < 0.45) {
+        const ringW = Math.round(prog * 70);
+        pxRect(ctx, startX - ringW / 2, 138, ringW, 3, '#ff4d6d');
+      }
+
+      drawHorrorCatchSprite(ctx, q.catchAnim.fish, curX, curY, 1.35);
+
+      ctx.font = 'bold 10px "Press Start 2P", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#050102';
+      ctx.fillText(`CAUGHT: ${q.catchAnim.fish.name.toUpperCase()}!`, w / 2 + 1, 29);
+      ctx.fillStyle = '#ff758f';
+      ctx.fillText(`CAUGHT: ${q.catchAnim.fish.name.toUpperCase()}!`, w / 2, 28);
+    }
+
+    q.caughtFish.forEach((f, idx) => {
+      const fx = 285 + (idx % 5) * 24;
+      const fy = 166 + Math.floor(idx / 5) * 19 + Math.sin(t * 4 + idx) * 2;
+      drawHorrorCatchSprite(ctx, f, fx, fy, 0.85);
+    });
+  } else if (q.id === 3) {
+    // Wilting Blood-Watered Rose Garden (Starts as full roses and wilts!)
+    pxRect(ctx, 0, 0, w, 24, '#240c14');
+    pxRect(ctx, 0, 24, w, h - 24, '#26141a');
+    for (let gx = 8; gx < w; gx += 26) {
+      pxRect(ctx, gx, 30, 4, 2, '#5e0614');
+      pxRect(ctx, gx + 6, h - 10, 4, 2, '#5e0614');
+    }
+
+    drawSkeletonPlayer(ctx, 42, 132, {
+      bob: q.waterDropAnim > 0 ? -3 : 0,
+      scale: 1.25
+    });
+    // Crimson Blood Watering Can
+    pxBevel(ctx, 52, 114, 10, 7, '#b3122c', 20, -30);
+
+    const plotX = 76;
+    const plotY = 28;
+    const plotW = 326;
+    const plotH = 176;
+    pxBevel(ctx, plotX, plotY, plotW, plotH, '#1f0d13', 15, -30);
+    pxBevel(ctx, plotX + 6, plotY + 6, plotW - 12, plotH - 12, '#331720', 15, -28);
+
+    const activeIdx = q.taps < 495 ? Math.floor(q.taps / 55) : -1;
+    const cellW = 100;
+    const cellH = 52;
+
+    q.patches.forEach((pt, idx) => {
+      const col = idx % 3;
+      const row = Math.floor(idx / 3);
+      const cx = plotX + 60 + col * cellW;
+      const cy = plotY + 34 + row * cellH;
+
+      pxBevel(ctx, cx - 44, cy - 21, 88, 42, idx === activeIdx ? '#2e0d17' : '#241016', 12, -25);
+      if (idx === activeIdx) {
+        ctx.strokeStyle = '#ff2a4b';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(cx - 44, cy - 21, 88, 42);
+      }
+
+      const wiltRatio = Math.min(1, pt.bloodWater / 55);
+      if (!pt.wilted && wiltRatio < 1) {
+        // Fresh living rose gradually drooping as blood-watered
+        const droopY = Math.round(wiltRatio * 10);
+        const droopX = Math.round(wiltRatio * 7);
+        pxRect(ctx, cx - 2, cy - 8 + droopY, 4, 22 - droopY, '#2b8a3e');
+        pxBevel(ctx, cx - 12, cy - 1 + droopY, 10, 5, '#40c057', 20, -30);
+        pxBevel(ctx, cx + 2, cy - 4 + droopY, 10, 5, '#40c057', 20, -30);
+
+        const rCol = wiltRatio > 0.5 ? adjustHex(pt.roseColor, -40) : pt.roseColor;
+        pxBevel(ctx, cx - 10 + droopX, cy - 20 + droopY, 20, 14, rCol, 20, -25);
+        pxRect(ctx, cx - 5 + droopX, cy - 17 + droopY, 10, 6, adjustHex(rCol, 25));
+      } else {
+        // Fully Wilted / Withered Blackened Rose
+        pxRect(ctx, cx - 2, cy + 2, 4, 12, '#3b242a');
+        pxRect(ctx, cx, cy + 2, 8, 3, '#3b242a');
+        pxRect(ctx, cx - 10, cy + 7, 8, 3, '#2b181d');
+        pxBevel(ctx, cx + 4, cy + 3, 12, 9, pt.extraWilt ? '#1c080e' : '#4a0818', 10, -20);
+        // Fallen dead petals on soil
+        pxRect(ctx, cx - 8, cy + 12, 4, 2, '#5e0614');
+        pxRect(ctx, cx + 6, cy + 13, 5, 2, '#3b030c');
+
+        if (pt.fiveDeadRoses) {
+          [[-24, 4], [22, 4], [-18, 10], [18, 10]].forEach(([ox, oy]) => {
+            pxBevel(ctx, cx + ox - 5, cy + oy - 4, 10, 7, '#4a0818', 12, -20);
+          });
+        }
+      }
+    });
+  } else if (q.id === 4) {
+    // LOA Farm — Larger Skeleton Barn Animals!
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, 128);
+    skyGrad.addColorStop(0, '#0d0409');
+    skyGrad.addColorStop(1, '#3b0918');
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, w, 128);
+
+    // Haunted Dark Barn
+    pxBevel(ctx, 18, 34, 138, 94, '#3b0d17', 20, -35);
+    ctx.fillStyle = '#14060a';
+    ctx.beginPath();
+    ctx.moveTo(10, 34);
+    ctx.lineTo(87, 6);
+    ctx.lineTo(164, 34);
+    ctx.fill();
+    pxBevel(ctx, 64, 74, 46, 54, '#1c080e', 15, -25);
+    pxRect(ctx, 78, 86, 18, 16, '#f2eadf');
+    pxRect(ctx, 81, 90, 4, 4, '#12060a');
+    pxRect(ctx, 89, 90, 4, 4, '#12060a');
+
+    pxRect(ctx, 0, 128, w, h - 128, '#26141a');
+    pxRect(ctx, 0, 128, w, 4, '#5e0614');
+
+    const happyStage = Math.floor(q.taps / 100);
+    const petReach = q.petTimer > 0 ? Math.sin((1 - q.petTimer) * Math.PI * 2) * 0.5 + 0.5 : 0;
+
+    drawSkeletonPlayer(ctx, 180, 194, {
+      bob: q.petTimer > 0 ? -2 : Math.sin(t * 3) * 1,
+      petReach,
+      scale: 2.5
+    });
+
+    // Barn animals are skeleton versions and a little larger (scale 2.85)!
+    const animalSquishY = q.petTimer > 0 ? Math.sin((1 - q.petTimer) * Math.PI) * 3 : 0;
+    drawSkeletonAnimal(ctx, 240, 194 + animalSquishY, q.animal, Math.max(1, happyStage + 1), t, 2.85);
+
+    for (let i = 0; i < happyStage; i++) {
+      const hx = 212 + i * 18;
+      const hy = 94 + Math.sin(t * 4 + i) * 4;
+      drawPixelHeart(ctx, hx, hy, 1.3, '#ff2a4b');
+    }
+  } else if (q.id === 5) {
+    // Endless Dungeon with Mimic Chests & Giant Cryptids!
+    const lightBoost = q.candleGlow > 0 ? 22 : 0;
+    pxRect(ctx, 0, 0, w, h, `rgb(${16 + lightBoost}, ${8 + Math.floor(lightBoost * 0.4)}, ${12 + Math.floor(lightBoost * 0.5)})`);
+
+    const scrollX = (state.dungeon.steps * 18) % 44;
+    for (let y = 14; y < 156; y += 22) {
+      for (let x = -scrollX; x < w + 44; x += 44) {
+        pxBevel(ctx, x, y, 40, 18, `rgb(${32 + lightBoost}, ${18 + Math.floor(lightBoost * 0.4)}, ${24 + Math.floor(lightBoost * 0.5)})`, 12, -18);
+      }
+    }
+    pxBevel(ctx, 0, 158, w, h - 158, '#1a0d12', 15, -20);
+
+    [85, 335].forEach((tx, idx) => {
+      pxBevel(ctx, tx, 82, 5, 18, '#3b1320', 15, -25);
+      const fSize = q.candleGlow > 0 ? 11 : 6 + Math.sin(t * 12 + idx) * 1.5;
+      pxRect(ctx, tx - 2, 82 - fSize, 9, fSize, '#d90429');
+      pxRect(ctx, tx, 83 - fSize * 0.6, 5, fSize * 0.6, '#ff758f');
+    });
+
+    if (q.candleGlow > 0) {
+      ctx.fillStyle = 'rgba(255, 42, 75, 0.16)';
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    const isFighting = Boolean(q.monster);
+    drawSkeletonPlayer(ctx, 134, 162, {
+      bob: q.torchFlicker > 0 ? -4 : Math.sin(t * 3) * 1.2,
+      holdingItem: isFighting ? 'sword' : 'lantern',
+      swordSwing: q.swordSwing,
+      scale: 1.75
+    });
+
+    if (q.swordSwing > 0.1) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 42, 75, ' + q.swordSwing + ')';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(165, 128, 34, -0.9, 0.8);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // CREEPY MIMIC TREASURE CHEST
+    if (q.chestAnim) {
+      const cx = 252;
+      const cy = 160;
+      const chomp = Math.abs(Math.sin(t * 18)) * 8 + 4;
+
+      pxBevel(ctx, cx - 22, cy - 18, 44, 18, '#4a1525', 20, -35);
+      // Giant Mimic Tongue lolling out!
+      pxRect(ctx, cx - 8, cy - 16, 16, 12, '#ff2a4b');
+      pxRect(ctx, cx - 4, cy - 14, 8, 12, '#ff758f');
+      // Bottom Jagged Fangs
+      for (let tx = -18; tx <= 14; tx += 8) {
+        pxRect(ctx, cx + tx, cy - 22, 4, 5, '#f2eadf');
+      }
+      // Mimic Lid with Glowing Yellow/Red Eyes & Top Fangs
+      pxBevel(ctx, cx - 23, cy - 30 - chomp, 46, 12, '#6b1d33', 20, -30);
+      pxRect(ctx, cx - 14, cy - 27 - chomp, 6, 4, '#9ef01a');
+      pxRect(ctx, cx - 12, cy - 26 - chomp, 2, 2, '#050102');
+      pxRect(ctx, cx + 8, cy - 27 - chomp, 6, 4, '#9ef01a');
+      pxRect(ctx, cx + 10, cy - 26 - chomp, 2, 2, '#050102');
+      for (let tx = -16; tx <= 12; tx += 8) {
+        pxRect(ctx, cx + tx, cy - 18 - chomp, 4, 5, '#f2eadf');
+      }
+    }
+
+    if (q.duckTimer > 0) {
+      const dx = 235 + Math.sin(t * 10) * 6;
+      pxBevel(ctx, dx, 148, 14, 9, '#24171c', 20, -30);
+      pxBevel(ctx, dx - 3, 141, 9, 8, '#24171c', 20, -25);
+      pxRect(ctx, dx - 7, 144, 4, 2, '#d90429');
+      pxRect(ctx, dx - 1, 143, 2, 2, '#ff2a4b');
+    }
+
+    // Scary SATS Rare: Dark Seraph of the Abyss
+    if (q.goddessTimer > 0) {
+      const gx = 266;
+      const gy = 148 + Math.sin(t * 4) * 4;
+      ctx.save();
+      ctx.fillStyle = 'rgba(255, 42, 75, 0.25)';
+      ctx.beginPath();
+      ctx.arc(gx, gy - 26, 38 + Math.sin(t * 6) * 4, 0, Math.PI * 2);
+      ctx.fill();
+      // Dark Halo & Wings
+      ctx.strokeStyle = '#ff2a4b';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(gx, gy - 62, 13, 4, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      pxBevel(ctx, gx - 26, gy - 44, 52, 18, '#2b0914', 15, -30);
+      drawMonsterVillager(ctx, gx, gy, { kind: 'vampire', outfit: '#5e0614', seed: 1 }, t, true);
+      ctx.restore();
+    }
+
+    // GIANT CRYPTIDS RANDOMLY GENERATED!
+    if (q.monster) {
+      const gx = 276 + Math.sin(t * 5) * 6;
+      const gy = 156 + Math.cos(t * 4) * 4;
+      const v = q.monster.variant || 'mothman';
+      ctx.save();
+
+      if (v === 'mothman') {
+        // Giant Winged Mothman
+        const wingFlap = Math.round(Math.sin(t * 14) * 8);
+        pxBevel(ctx, gx - 54, gy - 78 + wingFlap, 34, 46, '#1a151c', 15, -25);
+        pxBevel(ctx, gx + 20, gy - 78 + wingFlap, 34, 46, '#1a151c', 15, -25);
+        pxBevel(ctx, gx - 20, gy - 84, 40, 74, '#0d0a0e', 15, -20);
+        // Feathered Antennae
+        pxRect(ctx, gx - 16, gy - 96, 4, 12, '#3b1320');
+        pxRect(ctx, gx + 12, gy - 96, 4, 12, '#3b1320');
+        // Huge Glowing Crimson Moth Eyes
+        pxRect(ctx, gx - 13, gy - 70, 9, 8, '#ff2a4b');
+        pxRect(ctx, gx + 4, gy - 70, 9, 8, '#ff2a4b');
+      } else if (v === 'wendigo') {
+        // Giant Antlered Skull Wendigo
+        pxBevel(ctx, gx - 18, gy - 76, 36, 66, '#24171c', 15, -25);
+        // Ribcage showing
+        for (let ry = -62; ry <= -38; ry += 7) {
+          pxRect(ctx, gx - 12, gy + ry, 24, 3, '#d6c8b6');
+        }
+        // Deer Skull & Giant Antlers
+        pxBevel(ctx, gx - 14, gy - 94, 28, 18, '#f2eadf', 20, -25);
+        pxRect(ctx, gx - 24, gy - 112, 4, 20, '#d6c8b6');
+        pxRect(ctx, gx - 30, gy - 106, 8, 3, '#d6c8b6');
+        pxRect(ctx, gx + 20, gy - 112, 4, 20, '#d6c8b6');
+        pxRect(ctx, gx + 22, gy - 106, 8, 3, '#d6c8b6');
+        pxRect(ctx, gx - 9, gy - 88, 6, 5, '#ff2a4b');
+        pxRect(ctx, gx + 3, gy - 88, 6, 5, '#ff2a4b');
+      } else if (v === 'devil') {
+        // Giant Jersey Devil
+        pxBevel(ctx, gx - 48, gy - 76, 30, 38, '#3b0d17', 15, -25);
+        pxBevel(ctx, gx + 18, gy - 76, 30, 38, '#3b0d17', 15, -25);
+        pxBevel(ctx, gx - 18, gy - 82, 36, 70, '#5e0614', 20, -30);
+        pxRect(ctx, gx - 14, gy - 96, 4, 14, '#f2eadf');
+        pxRect(ctx, gx + 10, gy - 96, 4, 14, '#f2eadf');
+        pxRect(ctx, gx - 10, gy - 72, 6, 5, '#9ef01a');
+        pxRect(ctx, gx + 4, gy - 72, 6, 5, '#9ef01a');
+      } else if (v === 'chupacabra') {
+        // Giant Spined Chupacabra
+        pxBevel(ctx, gx - 24, gy - 68, 48, 58, '#263829', 15, -30);
+        for (let sy = -76; sy <= -28; sy += 12) {
+          pxRect(ctx, gx - 4, gy + sy, 8, 8, '#ff2a4b');
+        }
+        pxRect(ctx, gx - 14, gy - 56, 8, 6, '#ff2a4b');
+        pxRect(ctx, gx + 6, gy - 56, 8, 6, '#ff2a4b');
+        pxRect(ctx, gx - 12, gy - 42, 4, 8, '#f2eadf');
+        pxRect(ctx, gx + 8, gy - 42, 4, 8, '#f2eadf');
+      } else {
+        // Giant Towering Nightcrawler
+        pxBevel(ctx, gx - 18, gy - 94, 36, 36, '#e9ecef', 20, -25);
+        pxRect(ctx, gx - 16, gy - 58, 11, 58, '#dee2e6');
+        pxRect(ctx, gx + 5, gy - 58, 11, 58, '#dee2e6');
+        pxRect(ctx, gx - 10, gy - 82, 6, 7, '#050102');
+        pxRect(ctx, gx + 4, gy - 82, 6, 7, '#050102');
+        pxRect(ctx, gx - 8, gy - 80, 2, 2, '#ff2a4b');
+        pxRect(ctx, gx + 6, gy - 80, 2, 2, '#ff2a4b');
+      }
+
+      ctx.font = 'bold 10px "Press Start 2P", monospace';
+      ctx.fillStyle = '#ff2a4b';
+      ctx.textAlign = 'center';
+      ctx.fillText(q.monster.name, gx, gy - 102);
+      ctx.restore();
+    }
+
+    if (q.portalAnim) {
+      const px = 134;
+      const py = 132;
+      const pProg = Math.min(1, (1.35 - q.portalAnim.timer) * 1.5);
+      const rings = ['#5e0614', '#b3122c', '#ff2a4b', '#f2eadf'];
+      rings.forEach((rCol, idx) => {
+        const rad = Math.max(4, (38 - idx * 8) * Math.sin(pProg * Math.PI * 0.85 + 0.2));
+        ctx.strokeStyle = rCol;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.ellipse(px, py, rad * 0.8, rad * 1.35, t * (6 + idx * 2), 0, Math.PI * 2);
+        ctx.stroke();
+      });
+    }
+  }
+
+  updateAndDrawParticles(ctx, dt);
+  updateAndDrawBridgeOrb(ctx, w, h, t);
+}
+
+// --- 13. CRYPT MAILBOX, SATS TRANCE & GRIMOIRE CONTROLLERS ---
+const RESIDENT_LETTERS = [
+  {
+    minAff: 0,
+    from: 'Headless Horseman Clara',
+    subject: 'Welcome to the Shadows!',
+    body: 'Rattle those bones, traveler! Every assumption you persist in hardens into eerie reality across LOA Valley.'
+  },
+  {
+    minAff: 500,
+    from: 'Jack the Pumpkin-Head',
+    subject: 'My Candle Burns Brighter!',
+    body: 'I stopped fearing the 3D daylight and assumed my pumpkin patch was thriving in the mist. Now the whole crypt cottage glows crimson!'
+  },
+  {
+    minAff: 1500,
+    from: 'Count Vladislav',
+    subject: 'Unexpected Midnight Abundance!',
+    body: 'Wealth is a state of consciousness, even for a vampire. Golden chalices arrived at my coffin door out of nowhere!'
+  },
+  {
+    minAff: 3000,
+    from: 'Groan-ilda the Zombie',
+    subject: 'Unshakable Self-Concept',
+    body: 'When I began affirming that I am chosen and magnetic, every skeleton and cryptid in the valley started mirroring my confidence.'
+  },
+  {
+    minAff: 6000,
+    from: 'Barnaby & the Skeleton Sheep',
+    subject: 'Peace in the Graveyard',
+    body: 'Even our skeletal livestock feel your calm certainty! Nothing can rattle someone living in the end.'
+  }
+];
+
+document.getElementById('btn-open-mailbox').addEventListener('click', () => {
+  SoundFX.tap(3);
+  state.unreadMail = false;
+  saveState(false);
+  updateHUD();
+
+  const list = document.getElementById('mailbox-list');
+  list.innerHTML = '';
+  const unlocked = RESIDENT_LETTERS.filter(l => state.townAffirmations >= l.minAff);
+  unlocked.reverse().forEach(letter => {
+    const card = document.createElement('div');
+    card.className = 'journal-entry-card';
+    card.innerHTML = `
+      <div style="font-family:'Creepster',cursive; font-size:1rem; letter-spacing:1px; color:#5e0614; margin-bottom:2px;">FROM: ${letter.from}</div>
+      <div style="font-weight:bold; color:#12060a; margin-bottom:3px;">${letter.subject}</div>
+      <div>"${letter.body}"</div>
+    `;
+    list.appendChild(card);
+  });
+
+  if (unlocked.length < RESIDENT_LETTERS.length) {
+    const nextL = RESIDENT_LETTERS[unlocked.length];
+    const hint = document.createElement('div');
+    hint.style.cssText = 'font-size:1.1rem; color:#5c1c30; padding:6px;';
+    hint.textContent = `Next omen unlocks at ${nextL.minAff.toLocaleString()} affirmations...`;
+    list.appendChild(hint);
+  }
+
+  document.getElementById('modal-mailbox').classList.add('open');
+});
+
+document.getElementById('btn-close-mailbox').addEventListener('click', () => {
+  SoundFX.tap(1);
+  document.getElementById('modal-mailbox').classList.remove('open');
+});
+
+// SATS Midnight Trance
+let satsTimerId = null;
+let satsSecondsLeft = 30;
+
+document.getElementById('btn-open-sats').addEventListener('click', () => {
+  SoundFX.tap(3);
+  satsSecondsLeft = 30;
+  document.getElementById('sats-timer-display').textContent = '30s';
+  document.getElementById('sats-prompt-text').textContent =
+    `Imagine this is already true right now: "${state.affirmations.default}"`;
+  const startBtn = document.getElementById('btn-start-sats');
+  startBtn.disabled = false;
+  startBtn.textContent = 'Begin 30s SATS (Rare Luck)';
+  document.getElementById('modal-sats').classList.add('open');
+});
+
+document.getElementById('btn-start-sats').addEventListener('click', () => {
+  const startBtn = document.getElementById('btn-start-sats');
+  startBtn.disabled = true;
+  startBtn.textContent = 'In Trance...';
+  SoundFX.candle();
+  const startedHzBySats = (SoundFX.getHertz() === 0);
+  if (startedHzBySats) {
+    SoundFX.setHertz(528);
+    document.getElementById('hz-label').textContent = '528 HZ';
+  }
+  clearInterval(satsTimerId);
+  satsTimerId = setInterval(() => {
+    satsSecondsLeft--;
+    document.getElementById('sats-timer-display').textContent = `${satsSecondsLeft}s`;
+    if (satsSecondsLeft <= 0) {
+      clearInterval(satsTimerId);
+      satsTimerId = null;
+      SoundFX.setHertz(0);
+      hzIndex = 0;
+      document.getElementById('hz-label').textContent = 'HZ: OFF';
+
+      state.satsLuckActive = true;
+      SoundFX.fanfare();
+      saveState(true);
+      updateHUD();
+      document.getElementById('modal-sats').classList.remove('open');
+      openInfoModal(
+        'SATS Trance Complete!',
+        'Your SATS trance has increased your chances of manifesting Rare occurrences in Quests! (Non-cumulative; redo SATS after a rare occurrence triggers.)'
+      );
+    }
+  }, 1000);
+});
+
+document.getElementById('btn-close-sats').addEventListener('click', () => {
+  clearInterval(satsTimerId);
+  satsTimerId = null;
+  SoundFX.setHertz(0);
+  hzIndex = 0;
+  document.getElementById('hz-label').textContent = 'HZ: OFF';
+  document.getElementById('modal-sats').classList.remove('open');
+});
+
+// Blood Grimoire Script Book
+function renderJournalEntries() {
+  const list = document.getElementById('journal-entries-list');
+  if (!list) return;
+  list.innerHTML = '';
+  if (!state.scriptEntries || state.scriptEntries.length === 0) {
+    const empty = document.createElement('div');
+    empty.style.cssText = 'font-size:1.15rem; color:#5c1c30; padding:8px;';
+    empty.textContent = 'Your grimoire is ready. Inscribe a future memory in the past tense above!';
+    list.appendChild(empty);
+    return;
+  }
+  state.scriptEntries.forEach(entry => {
+    const card = document.createElement('div');
+    card.className = 'journal-entry-card';
+    card.innerHTML = `
+      <div style="font-family:'Press Start 2P',monospace; font-size:0.5rem; color:#5e0614; margin-bottom:4px;">SEALED • ${entry.date}</div>
+      <div>${entry.text}</div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+document.getElementById('btn-open-journal').addEventListener('click', () => {
+  SoundFX.tap(3);
+  renderJournalEntries();
+  document.getElementById('modal-journal').classList.add('open');
+});
+
+document.getElementById('btn-seal-script').addEventListener('click', () => {
+  const input = document.getElementById('journal-input');
+  const text = input ? input.value.trim() : '';
+  if (!text) return;
+
+  state.scriptEntries.unshift({
+    text,
+    date: new Date().toLocaleDateString()
+  });
+  if (input) input.value = '';
+
+  const addSkyElement = Math.random() < 0.5;
+  let rewardNotice = 'A new withered rose sprouted in the graveyard of LOA Valley!';
+  if (addSkyElement) {
+    state.townExtras.extraStars = Math.min(40, (state.townExtras.extraStars || 0) + 1);
+    rewardNotice = 'A new crimson star ignited in the sky of LOA Valley!';
+  } else {
+    state.townExtras.flowerCount = Math.min(40, (state.townExtras.flowerCount || 0) + 1);
+  }
+
+  SoundFX.fanfare();
+  saveState(true);
+  renderJournalEntries();
+  openInfoModal('Dark Script Sealed!', rewardNotice);
+});
+
+document.getElementById('btn-close-journal').addEventListener('click', () => {
+  SoundFX.tap(1);
+  document.getElementById('modal-journal').classList.remove('open');
+});
+
+function openInfoModal(title, desc, onOk, showCancel = false, confirmLabel = 'Confirm') {
+  const backdrop = document.getElementById('modal-backdrop');
+  if (!backdrop) return;
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-desc').textContent = desc;
+
+  const confirmBtn = document.getElementById('modal-confirm-btn');
+  const cancelBtn = document.getElementById('modal-cancel-btn');
+  confirmBtn.textContent = confirmLabel;
+  cancelBtn.style.display = showCancel ? 'inline-flex' : 'none';
+
+  backdrop.classList.add('open');
+  confirmBtn.onclick = () => {
+    backdrop.classList.remove('open');
+    if (onOk) onOk();
+  };
+  cancelBtn.onclick = () => {
+    backdrop.classList.remove('open');
+  };
+}
+
+document.getElementById('btn-affirm-tap').addEventListener('click', handleAffirmationTap);
+
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'Space') {
+    const activeEl = document.activeElement;
+    if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA')) return;
+    if (document.querySelector('.modal-backdrop.open')) return;
+
+    const screenQuest = document.getElementById('screen-quest');
+    const screenTown = document.getElementById('screen-town');
+    if (screenQuest && screenQuest.classList.contains('active')) {
+      e.preventDefault();
+      handleAffirmationTap();
+    } else if (screenTown && screenTown.classList.contains('active')) {
+      e.preventDefault();
+      handleTownInlineTap();
+    }
+  }
+});
+
+document.getElementById('btn-sound').addEventListener('click', () => {
+  const nextMuted = !SoundFX.isMuted();
+  SoundFX.setMuted(nextMuted);
+  document.getElementById('sfx-label').textContent = nextMuted ? 'SFX: OFF' : 'SFX: ON';
+  if (!nextMuted) SoundFX.tap(4);
+});
+
+document.getElementById('btn-reset-save').addEventListener('click', () => {
+  openInfoModal(
+    'Reset All Crypt Data?',
+    'This will erase your current haunted town progress, quests, and settings. Are you sure?',
+    () => {
+      if (rampageActive) toggleRampage(false);
+      SafeStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      bootGame();
+    },
+    true,
+    'Reset'
+  );
+});
+
+function encodeHorrorBackupCode() {
+  const payload = {
+    game: 'LOA_VALLEY_HORROR',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    data: state
+  };
+  const jsonStr = JSON.stringify(payload);
+  const utf8Bytes = new TextEncoder().encode(jsonStr);
+  let binary = '';
+  for (let i = 0; i < utf8Bytes.length; i++) {
+    binary += String.fromCharCode(utf8Bytes[i]);
+  }
+  return 'LOAHORROR_V1:' + btoa(binary);
+}
+
+function decodeHorrorBackupCode(rawInput) {
+  const trimmed = (rawInput || '').trim();
+  if (!trimmed) throw new Error('Please paste a backup code or upload a .json file first.');
+  let jsonText = trimmed;
+  if (trimmed.startsWith('LOAHORROR_V1:')) {
+    const binary = atob(trimmed.slice('LOAHORROR_V1:'.length).trim());
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    jsonText = new TextDecoder().decode(bytes);
+  }
+  const parsed = JSON.parse(jsonText);
+  const candidate = parsed && parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
+  if (!candidate || typeof candidate !== 'object' || typeof candidate.townAffirmations !== 'number') {
+    throw new Error('Invalid backup data format.');
+  }
+  return {
+    ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+    ...candidate,
+    questCompletions: { ...DEFAULT_STATE.questCompletions, ...(candidate.questCompletions || {}) },
+    townExtras: { ...DEFAULT_STATE.townExtras, ...(candidate.townExtras || {}) },
+    affirmations: { ...DEFAULT_STATE.affirmations, ...(candidate.affirmations || {}) },
+    dungeon: { ...DEFAULT_STATE.dungeon, ...(candidate.dungeon || {}) },
+    scriptEntries: Array.isArray(candidate.scriptEntries) ? candidate.scriptEntries : []
+  };
+}
+
+function setHorrorBackupStatus(msg, isError = false) {
+  const el = document.getElementById('backup-status-msg');
+  if (!el) return;
+  el.textContent = msg;
+  el.style.color = isError ? '#c92a2a' : '#2b8a3e';
+}
+
+const btnBackup = document.getElementById('btn-backup');
+if (btnBackup) {
+  btnBackup.addEventListener('click', () => {
+    SoundFX.tap(2);
+    const exportBox = document.getElementById('backup-export-code');
+    if (exportBox) exportBox.value = encodeHorrorBackupCode();
+    setHorrorBackupStatus('');
+    document.getElementById('modal-backup').classList.add('open');
+  });
+}
+
+const btnCopyBackup = document.getElementById('btn-copy-backup');
+if (btnCopyBackup) {
+  btnCopyBackup.addEventListener('click', () => {
+    const exportBox = document.getElementById('backup-export-code');
+    if (!exportBox) return;
+    exportBox.value = encodeHorrorBackupCode();
+    exportBox.select();
+    try {
+      document.execCommand('copy');
+      SoundFX.bottleDone();
+      setHorrorBackupStatus('Backup code copied to clipboard!');
+    } catch (e) {
+      setHorrorBackupStatus('Select the box above and copy it manually.', true);
+    }
+  });
+}
+
+const btnDownloadBackup = document.getElementById('btn-download-backup');
+if (btnDownloadBackup) {
+  btnDownloadBackup.addEventListener('click', () => {
+    try {
+      const payload = {
+        game: 'LOA_VALLEY_HORROR',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        data: state
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `loa_valley_horror_town${state.townNumber}_${state.townAffirmations}aff.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      SoundFX.bottleDone();
+      setHorrorBackupStatus('Backup .json file downloaded!');
+    } catch (e) {
+      setHorrorBackupStatus('Could not download file in this browser.', true);
+    }
+  });
+}
+
+const btnRestoreCode = document.getElementById('btn-restore-code');
+if (btnRestoreCode) {
+  btnRestoreCode.addEventListener('click', () => {
+    try {
+      const importBox = document.getElementById('backup-import-code');
+      const restored = decodeHorrorBackupCode(importBox ? importBox.value : '');
+      if (rampageActive) toggleRampage(false);
+      state = restored;
+      saveState(true);
+      updateHUD();
+      syncInlineAffirmInputs();
+      const exportBox = document.getElementById('backup-export-code');
+      if (exportBox) exportBox.value = encodeHorrorBackupCode();
+      if (importBox) importBox.value = '';
+      SoundFX.fanfare();
+      setHorrorBackupStatus(`Restored! Crypt Town #${state.townNumber} (${state.townAffirmations.toLocaleString()} affirmations).`);
+    } catch (err) {
+      setHorrorBackupStatus(err.message || 'Invalid backup code.', true);
+    }
+  });
+}
+
+const uploadBackupInput = document.getElementById('input-upload-backup');
+if (uploadBackupInput) {
+  uploadBackupInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const restored = decodeHorrorBackupCode(String(reader.result || ''));
+        if (rampageActive) toggleRampage(false);
+        state = restored;
+        saveState(true);
+        updateHUD();
+        syncInlineAffirmInputs();
+        const exportBox = document.getElementById('backup-export-code');
+        if (exportBox) exportBox.value = encodeHorrorBackupCode();
+        SoundFX.fanfare();
+        setHorrorBackupStatus(`File loaded! Crypt Town #${state.townNumber} (${state.townAffirmations.toLocaleString()} affirmations).`);
+      } catch (err) {
+        setHorrorBackupStatus(err.message || 'Invalid .json backup file.', true);
+      }
+      uploadBackupInput.value = '';
+    };
+    reader.readAsText(file);
+  });
+}
+
+const btnCloseBackup = document.getElementById('btn-close-backup');
+if (btnCloseBackup) {
+  btnCloseBackup.addEventListener('click', () => {
+    SoundFX.tap(1);
+    document.getElementById('modal-backup').classList.remove('open');
+  });
+}
+
+function playIntroCutscene() {
+  playCutscene({
+    type: 'intro',
+    steps: [
+      {
+        speaker: 'Headless Horseman Clara',
+        text: 'Welcome to LOA Valley, bony traveler! As you can see, I lost my head... and this town lost its shadow power!'
+      },
+      {
+        speaker: 'Headless Horseman Clara',
+        text: 'Everyone here forgot the Law of Assumption — that their inner assumptions command reality itself!'
+      },
+      {
+        speaker: 'Headless Horseman Clara',
+        text: 'Persist in your assumptions across our cursed rituals, and watch this quiet graveyard awaken into a glorious realm of pumpkins, vampires, zombies, and skeletons!'
+      }
+    ],
+    finishLabel: 'Enter LOA Valley',
+    onComplete: () => {
+      state.hasSeenIntro = true;
+      saveState(false);
+      enterTownHub();
+    }
+  });
+}
+
+const btnReplayIntro = document.getElementById('btn-replay-intro');
+if (btnReplayIntro) {
+  btnReplayIntro.addEventListener('click', () => {
+    SoundFX.tap(2);
+    playIntroCutscene();
+  });
+}
+
+function bootGame() {
+  syncAppViewportHeight();
+  renderAllPixelIcons();
+  updateHUD();
+  if (!state.hasSeenIntro) {
+    playIntroCutscene();
+  } else {
+    enterTownHub();
+  }
+}
+
+window.onload = function () {
+  bootGame();
+};
+</script>
+</body>
+</html>
